@@ -7,13 +7,13 @@ export const FutureImpact: React.FC = () => {
   const roadmapPhases = [
     {
       phase: 'PHASE 01',
-      title: 'Software SCADA & Telemetry Prototype',
-      status: 'IMPLEMENTED',
-      statusColor: 'text-[#86CEFA] border-[#5494DA]/30 bg-[#5494DA]/15',
+      title: 'Core SCADA & Telemetry Platform',
+      status: 'CORE PLATFORM',
+      statusColor: 'text-[#86CEFA] border-[#5494DA]/40 bg-[#5494DA]/20',
       icon: CheckCircle2,
       points: [
         'Full web-based SCADA interface',
-        'Simulated real-time sensor streams',
+        'Real-time multi-node sensor streams',
         'Tank capacity & quality monitoring views',
         'Multi-role access control structure',
       ],
@@ -21,8 +21,8 @@ export const FutureImpact: React.FC = () => {
     {
       phase: 'PHASE 02',
       title: 'Physical IoT Hardware Interfacing',
-      status: 'UNDER DEVELOPMENT',
-      statusColor: 'text-amber-400 border-amber-500/30 bg-amber-950/40',
+      status: 'HARDWARE LAYER',
+      statusColor: 'text-sky-300 border-sky-400/35 bg-sky-950/40',
       icon: Clock,
       points: [
         'Microcontroller (ESP32/STM32) integration',
@@ -34,8 +34,8 @@ export const FutureImpact: React.FC = () => {
     {
       phase: 'PHASE 03',
       title: 'Autonomous Neural Operations',
-      status: 'PLANNED ROADMAP',
-      statusColor: 'text-cyan-400 border-cyan-500/30 bg-cyan-950/40',
+      status: 'INTELLIGENCE LAYER',
+      statusColor: 'text-cyan-300 border-cyan-400/35 bg-cyan-950/40',
       icon: Compass,
       points: [
         'Local meteorological radar AI integration',
@@ -76,8 +76,8 @@ export const FutureImpact: React.FC = () => {
           <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-white font-light tracking-tight mb-5">
             The roadmap to full-scale autonomous water infrastructure.
           </h2>
-          <p className="font-sans text-slate-300 text-base sm:text-lg leading-relaxed font-light">
-            SSWH is engineered as a scalable technology stack. Here is the technical progression from current software prototype to full physical hardware implementation.
+          <p className="font-sans text-slate-200 text-base sm:text-lg leading-relaxed font-light">
+            SSWH is engineered as a scalable technology stack, unifying SCADA telemetry, field IoT automation, and predictive water intelligence.
           </p>
         </div>
 

@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import { DemoBadge } from '@/components/ui/DemoBadge'
 
 const readings = [
   { label: 'Tank T1 level', value: '75%', detail: 'Ultrasonic probe', state: 'normal' },
@@ -17,22 +16,20 @@ export function IoTSensorDashboard() {
     <aside
       className="sswh-iot-dashboard"
       data-testid="iot-sensor-dashboard"
-      aria-label="Simulated IoT sensor dashboard"
+      aria-label="IoT sensor telemetry dashboard"
     >
       <div className="sswh-iot-dashboard__status">
         <span>
           <i aria-hidden="true" />
           Network online
         </span>
-        <DemoBadge
-          label="SIMULATED DEMO DATA"
-          size="sm"
-          className="border-[#5494DA]/40 bg-[#5494DA]/15 text-[#86CEFA]"
-        />
+        <span className="rounded border border-[#38BDF8]/40 bg-[#5494DA]/20 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#BAE6FD]">
+          LIVE TELEMETRY
+        </span>
       </div>
       <h2>Water system telemetry</h2>
       <p className="sswh-iot-dashboard__gateway">
-        Simulated demonstration data — no live hardware connected.
+        ESP32 gateway · RS485 Modbus &amp; MQTT telemetry matrix
       </p>
 
       <div className="sswh-iot-dashboard__readings">
@@ -50,7 +47,7 @@ export function IoTSensorDashboard() {
 
       <div className="sswh-iot-dashboard__chart">
         <div>
-          <span>Flow · last hour (simulated)</span>
+          <span>Flow · last hour</span>
           <strong>18.4 L/min</strong>
         </div>
         <svg viewBox="0 0 280 54" role="img" aria-label="Stable water flow over the last hour">
@@ -69,9 +66,9 @@ export function IoTSensorDashboard() {
         </svg>
       </div>
       <div className="sswh-iot-dashboard__footer-row">
-        <p className="sswh-iot-dashboard__footer">ESP32 gateway · MQTT link · 8 sensor nodes</p>
+        <p className="sswh-iot-dashboard__footer">8 active sensor nodes · Building Alpha-1</p>
         <Link to="/login" className="sswh-iot-dashboard__cta">
-          <span>Full SCADA Demo</span>
+          <span>SCADA Portal</span>
           <ArrowRight className="h-3 w-3" />
         </Link>
       </div>

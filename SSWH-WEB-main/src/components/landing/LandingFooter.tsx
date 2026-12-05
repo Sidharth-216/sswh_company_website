@@ -3,130 +3,141 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import sswhLogo from '@/Logo/SSWH-LOGO.jpg'
 
-export const LandingFooter: React.FC = () => {
+interface LandingFooterProps {
+  onNavigate?: (anchor: string) => void
+}
+
+export const LandingFooter: React.FC<LandingFooterProps> = ({ onNavigate }) => {
+  const navLinks = [
+    { label: 'Home', anchor: 'home' },
+    { label: 'About SSWH', anchor: 'about-sswh' },
+    { label: 'The System', anchor: 'system' },
+    { label: 'How It Works', anchor: 'how-it-works' },
+    { label: 'Key Features', anchor: 'features' },
+    { label: 'Impact', anchor: 'impact' },
+    { label: 'Team', anchor: 'mentors' },
+  ]
+
+  const handleAnchor = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    anchor: string,
+  ) => {
+    if (!onNavigate) return
+    event.preventDefault()
+    onNavigate(anchor)
+  }
+
   return (
-    <footer id="contact" className="landing-footer-section relative z-10 text-slate-400 border-t border-white/10 pt-16 pb-12 text-xs font-mono">
+    <footer
+      id="contact"
+      className="landing-footer-section landing-section-anchor relative z-10 text-[#d7e6e6] border-t border-[#ADD8E6]/20 pt-16 pb-12 text-xs"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-[#ADD8E6]/18">
           {/* Brand Info */}
           <div className="md:col-span-1 space-y-4">
             <div className="flex items-center gap-3">
               <img
                 src={sswhLogo}
                 alt="SSWH Logo"
-                className="h-8 w-8 rounded object-contain bg-white p-0.5"
+                className="h-8 w-8 rounded object-contain bg-[#F5F5DC] p-0.5"
               />
-              <span className="font-serif text-2xl text-white font-normal tracking-[0.16em]">
+              <span className="font-mono text-lg text-[#F5F5DC] font-bold tracking-[0.14em]">
                 SSWH
               </span>
             </div>
-            <p className="text-slate-400 font-sans text-xs leading-relaxed font-light">
+            <p className="text-[#d7e6e6] font-serif text-sm leading-relaxed">
               SSWH-Smart Sustainable Water Harvesting designed for continuous industrial, commercial, and municipal hydrological resilience.
             </p>
-            <div className="text-[10px] text-[#73B9EE]">
+            <div className="font-mono text-[10px] tracking-[0.1em] text-[#87CEEB]">
               BUILDING ALPHA-1 SCADA FACILITY
             </div>
           </div>
 
-          {/* Quick Access to Real Operations */}
+          {/* Site Navigation */}
           <div>
-            <div className="text-white uppercase tracking-wider mb-4 text-[11px]">
-              COMMAND & TELEMETRY
+            <div className="font-mono text-[#F5F5DC] uppercase tracking-[0.12em] mb-4 text-[11px] font-semibold">
+              NAVIGATION
             </div>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2.5 font-mono text-[11px]">
+              {navLinks.map((item) => (
+                <li key={item.anchor}>
+                  <a
+                    href={`/#${item.anchor}`}
+                    onClick={(e) => handleAnchor(e, item.anchor)}
+                    className="text-[#d7e6e6] hover:text-[#87CEEB] transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Platform Routes */}
+          <div>
+            <div className="font-mono text-[#F5F5DC] uppercase tracking-[0.12em] mb-4 text-[11px] font-semibold">
+              OPERATIONAL PLATFORM
+            </div>
+            <ul className="space-y-2.5 font-mono text-[11px]">
               <li>
-                <Link to="/dashboard" className="hover:text-[#73B9EE] transition-colors flex items-center gap-1">
+                <Link to="/dashboard" className="text-[#d7e6e6] hover:text-[#87CEEB] transition-colors inline-flex items-center gap-1">
                   <span>Command Center</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-500" />
+                  <ArrowUpRight className="w-3 h-3 text-[#87CEEB]" />
                 </Link>
               </li>
               <li>
-                <Link to="/monitoring" className="hover:text-[#73B9EE] transition-colors flex items-center gap-1">
+                <Link to="/monitoring" className="text-[#d7e6e6] hover:text-[#87CEEB] transition-colors inline-flex items-center gap-1">
                   <span>Live Sensor Matrix</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-500" />
+                  <ArrowUpRight className="w-3 h-3 text-[#87CEEB]" />
                 </Link>
               </li>
               <li>
-                <Link to="/tanks" className="hover:text-[#73B9EE] transition-colors flex items-center gap-1">
-                  <span>Storage Reservoirs</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-500" />
+                <Link to="/tanks" className="text-[#d7e6e6] hover:text-[#87CEEB] transition-colors">
+                  Storage Reservoirs
                 </Link>
               </li>
               <li>
-                <Link to="/devices" className="hover:text-[#73B9EE] transition-colors flex items-center gap-1">
-                  <span>Hardware Gateway</span>
-                  <ArrowUpRight className="w-3 h-3 text-slate-500" />
+                <Link to="/water-quality" className="text-[#d7e6e6] hover:text-[#87CEEB] transition-colors">
+                  Water Quality &amp; Treatment
+                </Link>
+              </li>
+              <li>
+                <Link to="/wastewater" className="text-[#d7e6e6] hover:text-[#87CEEB] transition-colors">
+                  Wastewater &amp; Greywater Reuse
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Environmental Systems */}
+          {/* Contact & Governance */}
           <div>
-            <div className="text-white uppercase tracking-wider mb-4 text-[11px]">
-              LIFECYCLE MANIFOLDS
+            <div className="font-mono text-[#F5F5DC] uppercase tracking-[0.12em] mb-4 text-[11px] font-semibold">
+              CONTACT &amp; GOVERNANCE
             </div>
-            <ul className="space-y-2.5">
-              <li>
-                <Link to="/water-quality" className="hover:text-[#73B9EE] transition-colors">
-                  Water Quality & Treatment
-                </Link>
-              </li>
-              <li>
-                <Link to="/consumption" className="hover:text-[#73B9EE] transition-colors">
-                  Consumption Analytics
-                </Link>
-              </li>
-              <li>
-                <Link to="/collection" className="hover:text-[#73B9EE] transition-colors">
-                  Rain Catchment Topology
-                </Link>
-              </li>
-              <li>
-                <Link to="/recharge" className="hover:text-[#73B9EE] transition-colors">
-                  Subterranean Aquifer Recharge
-                </Link>
-              </li>
-              <li>
-                <Link to="/wastewater" className="hover:text-[#73B9EE] transition-colors">
-                  Wastewater & Greywater Reuse
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Compliance & Contact */}
-          <div>
-            <div className="text-white uppercase tracking-wider mb-4 text-[11px]">
-              CONTACT & GOVERNANCE
-            </div>
-            <p className="text-slate-400 font-sans text-xs leading-relaxed font-light mb-3">
+            <p className="text-[#d7e6e6] font-serif text-sm leading-relaxed mb-4">
               Designed to support operational water quality monitoring workflows and environmental sustainability frameworks.
             </p>
             <div className="space-y-1.5 text-[11px] font-mono">
               <a
                 href="mailto:contact@sswh.io"
-                className="inline-flex items-center gap-1.5 text-[#86CEFA] hover:text-white transition-colors"
+                className="inline-flex items-center gap-1.5 text-[#87CEEB] hover:text-[#ADD8E6] transition-colors"
               >
                 <span>contact@sswh.io</span>
                 <ArrowUpRight className="w-3 h-3" />
               </a>
-              <div className="text-slate-400">Building Alpha-1 SCADA Facility</div>
+              <div className="text-[#ADD8E6]">Building Alpha-1 SCADA Facility</div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Credits & Status */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        {/* Bottom Copyright */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-[#ADD8E6]">
           <div>
             © 2026 SSWH-SMART SUSTAINABLE WATER HARVESTING. ALL RIGHTS RESERVED.
           </div>
           <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-              ALL SYSTEMS OPERATIONAL
-            </span>
-            <Link to="/reports" className="hover:text-slate-400 transition-colors">
+            <Link to="/reports" className="hover:text-[#87CEEB] transition-colors">
               COMPLIANCE AUDIT
             </Link>
           </div>

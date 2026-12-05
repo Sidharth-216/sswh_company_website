@@ -23,7 +23,7 @@ export const MentorsSection: React.FC = () => {
   return (
     <section
       id="mentors"
-      className="relative z-10 overflow-hidden border-b border-white/10 bg-[#05090b] py-20 lg:py-28"
+      className="landing-section-anchor relative z-10 overflow-hidden border-b border-white/10 bg-[#05090b] py-20 lg:py-28"
     >
       <div className="pointer-events-none absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-[#5494DA]/15 blur-3xl" />
       <div className="pointer-events-none absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-[#73B9EE]/10 blur-3xl" />
@@ -59,8 +59,9 @@ export const MentorsSection: React.FC = () => {
                 <img
                   src={director.image}
                   alt={`${director.name} — ${director.role}`}
-                  className="absolute inset-0 h-full w-full object-cover object-top brightness-[0.96] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover object-top brightness-[0.98] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  loading="eager"
+                  decoding="async"
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-[#05090b] via-[#05090b]/35 to-transparent" />
@@ -112,8 +113,9 @@ export const MentorsSection: React.FC = () => {
                 <img
                   src={mentor.image}
                   alt={`${mentor.name} — ${mentor.role}`}
-                  className="absolute inset-0 h-full w-full object-cover object-top brightness-[0.96] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover object-top brightness-[0.98] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  loading="eager"
+                  decoding="async"
                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-[#05090b] via-[#05090b]/35 to-transparent" />
@@ -169,8 +171,9 @@ export const MentorsSection: React.FC = () => {
               <img
                 src={director.image}
                 alt={`${director.name} — ${director.role}`}
-                className="absolute inset-0 h-full w-full object-cover object-top brightness-[0.96] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover object-top brightness-[0.98] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                loading="eager"
+                decoding="async"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-[#05090b] via-[#05090b]/30 to-transparent" />
@@ -213,70 +216,70 @@ export const MentorsSection: React.FC = () => {
               id="director-profile-panel"
               className="flex-1 min-w-0 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
             >
-              <div className="flex h-full min-w-0 flex-col justify-between bg-gradient-to-br from-[#f0f6fd] via-[#eaf3fd] to-[#e4effb] p-6 sm:p-8 lg:p-10">
+              <div className="flex h-full min-w-0 flex-col justify-between bg-gradient-to-br from-[#2F4F4F] via-[#274242] to-[#1e3434] p-6 sm:p-8 lg:p-10">
                 <div className="space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-                    <span className="rounded-sm border border-[#5494DA]/30 bg-[#5494DA]/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#73B9EE]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ADD8E6]/20 pb-4">
+                    <span className="rounded-sm border border-[#87CEEB]/40 bg-[#1e3434]/70 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#87CEEB]">
                       {director.label}
                     </span>
 
-                    <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#5494DA]" />
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#ADD8E6]">
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#87CEEB]" />
                       <span>SSWH OVERSIGHT</span>
                     </div>
                   </div>
 
                   <div>
-                    <p className="mb-1 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#86CEFA]">
+                    <p className="mb-1 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#87CEEB]">
                       {director.role}
                     </p>
 
-                    <h3 className="font-serif text-2xl font-normal tracking-tight text-white sm:text-3xl">
+                    <h3 className="font-serif text-2xl font-normal tracking-tight text-[#F5F5DC] sm:text-3xl">
                       {director.name}
                     </h3>
                   </div>
 
-                  <div className="border-t border-white/10 pt-4">
-                    <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5494DA]">
+                  <div className="border-t border-[#ADD8E6]/20 pt-4">
+                    <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#87CEEB]">
                       DESCRIPTION
                     </h4>
 
-                    <p className="text-sm font-light leading-relaxed text-slate-200">
+                    <p className="text-sm font-normal leading-relaxed text-[#F5F5DC]">
                       {director.description}
                     </p>
                   </div>
 
-                  <div className="border-t border-white/10 pt-4">
-                    <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5494DA]">
+                  <div className="border-t border-[#ADD8E6]/20 pt-4">
+                    <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#87CEEB]">
                       EXPERTISE
                     </h4>
 
-                    <p className="text-sm font-light leading-relaxed text-slate-300">
+                    <p className="text-sm font-normal leading-relaxed text-[#d7e6e6]">
                       {director.expertise}
                     </p>
                   </div>
 
-                  <div className="border-t border-white/10 pt-4">
-                    <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5494DA]">
+                  <div className="border-t border-[#ADD8E6]/20 pt-4">
+                    <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#87CEEB]">
                       EXPERIENCE
                     </h4>
 
-                    <p className="text-sm font-light leading-relaxed text-slate-300">
+                    <p className="text-sm font-normal leading-relaxed text-[#d7e6e6]">
                       {director.experience}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                  <span className="inline-flex items-center gap-2 font-mono text-[10px] text-slate-500">
-                    <Sparkles className="h-3 w-3 text-[#5494DA]" />
+                <div className="mt-8 flex items-center justify-between border-t border-[#ADD8E6]/20 pt-5">
+                  <span className="inline-flex items-center gap-2 font-mono text-[10px] text-[#ADD8E6]">
+                    <Sparkles className="h-3 w-3 text-[#87CEEB]" />
                     DIRECTOR PROFILE
                   </span>
 
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="inline-flex items-center gap-2 rounded-sm border border-white/10 bg-white/5 px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-slate-200 transition-colors hover:border-[#5494DA]/40 hover:bg-[#5494DA]/20 hover:text-[#73B9EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5494DA]"
+                    className="inline-flex items-center gap-2 rounded-sm border border-[#ADD8E6]/35 bg-[#1e3434]/80 px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-[#F5F5DC] transition-colors hover:border-[#87CEEB] hover:bg-[#87CEEB] hover:text-[#1b3030] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#87CEEB]"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Close profile
@@ -295,70 +298,70 @@ export const MentorsSection: React.FC = () => {
               id="mentor-profile-panel"
               className="order-2 md:order-1 flex-1 min-w-0 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
             >
-              <div className="flex h-full min-w-0 flex-col justify-between bg-gradient-to-br from-[#f0f6fd] via-[#eaf3fd] to-[#e4effb] p-6 sm:p-8 lg:p-10">
+              <div className="flex h-full min-w-0 flex-col justify-between bg-gradient-to-br from-[#2F4F4F] via-[#274242] to-[#1e3434] p-6 sm:p-8 lg:p-10">
                 <div className="space-y-6">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
-                    <span className="rounded-sm border border-[#5494DA]/30 bg-[#5494DA]/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#73B9EE]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ADD8E6]/20 pb-4">
+                    <span className="rounded-sm border border-[#87CEEB]/40 bg-[#1e3434]/70 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#87CEEB]">
                       {mentor.label}
                     </span>
 
-                    <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#5494DA]" />
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[#ADD8E6]">
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#87CEEB]" />
                       <span>SSWH OVERSIGHT</span>
                     </div>
                   </div>
 
                   <div>
-                    <p className="mb-1 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#86CEFA]">
+                    <p className="mb-1 font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#87CEEB]">
                       {mentor.role}
                     </p>
 
-                    <h3 className="font-serif text-2xl font-normal tracking-tight text-white sm:text-3xl">
+                    <h3 className="font-serif text-2xl font-normal tracking-tight text-[#F5F5DC] sm:text-3xl">
                       {mentor.name}
                     </h3>
                   </div>
 
-                  <div className="border-t border-white/10 pt-4">
-                    <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5494DA]">
+                  <div className="border-t border-[#ADD8E6]/20 pt-4">
+                    <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#87CEEB]">
                       DESCRIPTION
                     </h4>
 
-                    <p className="text-sm font-light leading-relaxed text-slate-200">
+                    <p className="text-sm font-normal leading-relaxed text-[#F5F5DC]">
                       {mentor.description}
                     </p>
                   </div>
 
-                  <div className="border-t border-white/10 pt-4">
-                    <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5494DA]">
+                  <div className="border-t border-[#ADD8E6]/20 pt-4">
+                    <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#87CEEB]">
                       EXPERTISE
                     </h4>
 
-                    <p className="text-sm font-light leading-relaxed text-slate-300">
+                    <p className="text-sm font-normal leading-relaxed text-[#d7e6e6]">
                       {mentor.expertise}
                     </p>
                   </div>
 
-                  <div className="border-t border-white/10 pt-4">
-                    <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5494DA]">
+                  <div className="border-t border-[#ADD8E6]/20 pt-4">
+                    <h4 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#87CEEB]">
                       EXPERIENCE
                     </h4>
 
-                    <p className="text-sm font-light leading-relaxed text-slate-300">
+                    <p className="text-sm font-normal leading-relaxed text-[#d7e6e6]">
                       {mentor.experience}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                  <span className="inline-flex items-center gap-2 font-mono text-[10px] text-slate-500">
-                    <Sparkles className="h-3 w-3 text-[#5494DA]" />
+                <div className="mt-8 flex items-center justify-between border-t border-[#ADD8E6]/20 pt-5">
+                  <span className="inline-flex items-center gap-2 font-mono text-[10px] text-[#ADD8E6]">
+                    <Sparkles className="h-3 w-3 text-[#87CEEB]" />
                     MENTOR PROFILE
                   </span>
 
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="inline-flex items-center gap-2 rounded-sm border border-white/10 bg-white/5 px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-slate-200 transition-colors hover:border-[#5494DA]/40 hover:bg-[#5494DA]/20 hover:text-[#73B9EE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5494DA]"
+                    className="inline-flex items-center gap-2 rounded-sm border border-[#ADD8E6]/35 bg-[#1e3434]/80 px-3.5 py-2 font-mono text-xs uppercase tracking-wider text-[#F5F5DC] transition-colors hover:border-[#87CEEB] hover:bg-[#87CEEB] hover:text-[#1b3030] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#87CEEB]"
                   >
                     Close profile
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -379,8 +382,9 @@ export const MentorsSection: React.FC = () => {
               <img
                 src={mentor.image}
                 alt={`${mentor.name} — ${mentor.role}`}
-                className="absolute inset-0 h-full w-full object-cover object-top brightness-[0.96] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                loading="lazy"
+                className="absolute inset-0 h-full w-full object-cover object-top brightness-[0.98] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                loading="eager"
+                decoding="async"
               />
 
               <div className="absolute inset-0 bg-gradient-to-t from-[#05090b] via-[#05090b]/30 to-transparent" />

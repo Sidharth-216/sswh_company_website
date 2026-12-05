@@ -6,13 +6,13 @@ import { stages } from '@/content/stages'
 import sswhLogo from '@/Logo/SSWH-LOGO.jpg'
 
 interface LandingNavProps {
-  onGetStarted: () => void
+  onExploreSystem: () => void
   onNavigate: (anchor: string) => void
   activeStage?: number
 }
 
 export function LandingNav({
-  onGetStarted,
+  onExploreSystem,
   onNavigate,
   activeStage = 0,
 }: LandingNavProps) {
@@ -73,9 +73,7 @@ export function LandingNav({
         <nav className="sswh-nav__links" aria-label="Main navigation">
           {siteNavigation.map((item) => {
             const isActive =
-              (item.anchor === 'home' && activeStage === 0) ||
-              (item.anchor === 'system' && activeStage >= 1 && activeStage <= 10) ||
-              (item.anchor === 'iot' && activeStage === 11)
+              (item.anchor === 'system' && activeStage >= 1)
             return (
               <button
                 key={item.anchor}
@@ -90,12 +88,18 @@ export function LandingNav({
         </nav>
 
         <div className="sswh-nav__actions">
+          <a
+            href="https://sswh-dashboard.vercel.app/"
+            className="sswh-nav__login"
+          >
+            Login
+          </a>
           <button
             type="button"
             className="sswh-nav__get-started"
-            onClick={onGetStarted}
+            onClick={onExploreSystem}
           >
-            Get Started
+            Explore the System
           </button>
           <button
             type="button"
@@ -124,7 +128,7 @@ export function LandingNav({
             ))}
           </nav>
           <div className="sswh-nav__stage-list">
-            <h2>Journey stages</h2>
+            <h2>3D System Stages</h2>
             {stageNavigation.map((stage) => (
               <button
                 key={stage.anchor}
@@ -136,13 +140,25 @@ export function LandingNav({
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            className="sswh-nav__get-started"
-            onClick={onGetStarted}
-          >
-            Get Started
-          </button>
+          <div className="sswh-nav__mobile-actions">
+            <a
+              href="https://sswh-dashboard.vercel.app/"
+              className="sswh-nav__login"
+              onClick={() => setMobileOpen(false)}
+            >
+              Login
+            </a>
+            <button
+              type="button"
+              className="sswh-nav__get-started"
+              onClick={() => {
+                setMobileOpen(false)
+                onExploreSystem()
+              }}
+            >
+              Explore the System
+            </button>
+          </div>
         </div>
       )}
     </header>

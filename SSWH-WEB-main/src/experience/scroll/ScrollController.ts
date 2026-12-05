@@ -63,9 +63,12 @@ export function createScrollController(
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       gsap.killTweensOf(window)
-      window.scrollTo(0, targetY)
+      ScrollTrigger.refresh()
+      const refreshedTargetY =
+        trigger.start + progress * (trigger.end - trigger.start)
+      window.scrollTo({ top: refreshedTargetY, behavior: 'instant' as ScrollBehavior })
       ScrollTrigger.update()
-      syncProgress(trigger.progress)
+      syncProgress(progress)
       return
     }
 

@@ -39,14 +39,14 @@ export function SceneWorld({
   return (
     <>
       <FocusMaterialAnimator activeStage={activeStage} />
-      {/* Dusk-to-early-evening architectural lighting rig */}
-      <hemisphereLight args={['#a9d5f4', '#162636', 1.45]} />
-      <ambientLight intensity={0.42} color="#b7d8f2" />
+      {/* Dusk-to-early-evening Dark Teal & Sky Blue architectural lighting rig */}
+      <hemisphereLight args={['#ADD8E6', '#213838', 1.5]} />
+      <ambientLight intensity={0.45} color="#dceef5" />
       <directionalLight
         castShadow
         position={[18, 26, 20]}
         intensity={2.2}
-        color="#ffedd4"
+        color="#F5F5DC"
         shadow-mapSize-width={1024}
         shadow-mapSize-height={1024}
         shadow-camera-left={-18}
@@ -55,24 +55,24 @@ export function SceneWorld({
         shadow-camera-bottom={-10}
         shadow-bias={-0.0002}
       />
-      {/* Cool water-blue rim light */}
+      {/* Sky Blue water rim light */}
       <directionalLight
         position={[-16, 12, -14]}
         intensity={0.95}
-        color="#73b9ee"
+        color="#87CEEB"
       />
-      {/* Warm architectural dusk fill + direct interior cutaway fill so all pipes & rooms are crisp and shadow-free */}
+      {/* Warm beige architectural dusk fill + interior cutaway fill */}
       <pointLight
         position={[3.5, 8.5, 11]}
         intensity={1.35}
         distance={36}
-        color="#ffe2b8"
+        color="#F5F5DC"
       />
       <pointLight
         position={[3.5, 5.2, 5.2]}
         intensity={activeStage >= 1 ? 1.55 : 0.25}
         distance={16}
-        color="#f4f8ff"
+        color="#eef8fc"
       />
 
       <group ref={worldGroupRef} visible={activeStage !== 0}>
@@ -84,7 +84,7 @@ export function SceneWorld({
         >
           <planeGeometry args={[56, 40]} />
           <meshStandardMaterial
-            color="#172c3c"
+            color="#243c3c"
             roughness={0.92}
             metalness={0.05}
           />
@@ -96,7 +96,7 @@ export function SceneWorld({
         >
           <planeGeometry args={[18, 12]} />
           <meshStandardMaterial
-            color="#506270"
+            color="#586a76"
             map={textures.concrete}
             roughness={0.86}
           />

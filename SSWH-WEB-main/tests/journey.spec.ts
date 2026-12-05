@@ -111,7 +111,7 @@ test('static fallback keeps the story navigable without WebGL', async ({
   await page.goto('/')
 
   await expect(page.getByTestId('scene-static-fallback')).toBeVisible()
-  await page.getByRole('button', { name: /explore platform/i }).click()
+  await page.locator('#hero-explore-system-btn').click()
   await expect(page.getByTestId('stage-panel')).toHaveAttribute(
     'data-stage',
     'stage-1',
@@ -123,8 +123,27 @@ test('opening uses the existing logo, landscape backdrop, and centered actions',
 }) => {
   await page.goto('/#home')
 
-  const hero = page.locator('.landing-hero')
+  const hero = page.locator('.landing-hero--standalone')
   await expect(hero).toBeVisible({ timeout: 15_000 })
+  await expect(hero.locator('.landing-hero__backdrop')).toHaveCSS(
+    'background-image',
+    /sswh-light-hero/,
+  )
+  await expect(hero.locator('.landing-hero__logo')).toBeVisible()
+
+  const actions = await hero.locator('.landing-hero__actions').boundingBox()
+  expect(actions).not.toBeNull()
+  if (!actions) throw new Error('Hero actions did not render')
+  const viewportWidth = await page.evaluate(() => window.innerWidth)
+  expect(actions.x + actions.width / 2).toBeCloseTo(viewportWidth / 2, 0)
+
+  await page.evaluate(() => {
+    const system = document.getElementById('system')
+    if (system) {
+      const top = system.getBoundingClientRect().top + window.scrollY
+      window.scrollTo(0, top)
+    }
+  })
   const introBackdrop = page.locator('.sswh-journey__intro-backdrop')
   const journeyViewport = page.getByTestId('journey-viewport')
   const getIntroOpacity = () =>
@@ -133,13 +152,6 @@ test('opening uses the existing logo, landscape backdrop, and centered actions',
     )
   await expect(introBackdrop).toHaveCSS('background-image', /sswh-light-hero/)
   expect(await getIntroOpacity()).toBeGreaterThan(0.99)
-  await expect(hero.locator('.landing-hero__logo')).toBeVisible()
-
-  const actions = await hero.locator('.landing-hero__actions').boundingBox()
-  expect(actions).not.toBeNull()
-  if (!actions) throw new Error('Hero actions did not render')
-  const viewportWidth = await page.evaluate(() => window.innerWidth)
-  expect(actions.x + actions.width / 2).toBeCloseTo(viewportWidth / 2, 0)
 
   await page.evaluate(() => window.scrollBy(0, window.innerHeight * 0.4))
   await expect(journeyViewport).toHaveAttribute('data-active-stage', '1')
@@ -149,7 +161,9 @@ test('opening uses the existing logo, landscape backdrop, and centered actions',
 
   await page.evaluate(() => window.scrollBy(0, window.innerHeight * 0.4))
   await expect(journeyViewport).toHaveAttribute('data-active-stage', '1')
-  expect(await getIntroOpacity()).toBeLessThan(partiallyRevealedOpacity)
+  await expect
+    .poll(getIntroOpacity, { timeout: 5000 })
+    .toBeLessThan(partiallyRevealedOpacity)
 })
 
 test('scrolling during journey loading preserves the first focused stage', async ({
@@ -169,7 +183,13 @@ test('scrolling during journey loading preserves the first focused stage', async
   await expect
     .poll(() => Boolean(releaseJourneyImport))
     .toBe(true)
-  await page.evaluate(() => window.scrollBy(0, window.innerHeight * 2))
+  await page.evaluate(() => {
+    const poster = document.querySelector('[aria-label="SSWH water journey"]')
+    const top = poster
+      ? poster.getBoundingClientRect().top + window.scrollY
+      : window.innerHeight * 2.5
+    window.scrollTo(0, top + window.innerHeight * 0.45)
+  })
   const scrolledBeforeJourneyLoaded = await page.evaluate(
     () => window.scrollY > 0,
   )
@@ -188,17 +208,24 @@ test('scrolling during journey loading preserves the first focused stage', async
   )
 })
 
-test('the first scroll immediately focuses the matching building stage', async ({
+test('the first scroll inside the system section focuses the matching building stage', async ({
   page,
 }) => {
-  await page.goto('/#home')
+  await page.goto('/')
   const viewport = page.getByTestId('journey-viewport')
   const scene = page.locator('.sswh-scene')
   await expect(viewport).toHaveAttribute('data-active-stage', '0', {
     timeout: 15_000,
   })
 
-  await page.evaluate(() => window.scrollBy(0, window.innerHeight * 0.12))
+  await page.locator('#system').scrollIntoViewIfNeeded()
+  await page.evaluate(() => {
+    const system = document.getElementById('system')
+    if (system) {
+      const top = system.getBoundingClientRect().top + window.scrollY
+      window.scrollTo(0, top + window.innerHeight * 0.12)
+    }
+  })
 
   await expect(viewport).toHaveAttribute('data-active-stage', '1')
   await expect(scene).toHaveAttribute('data-focus', 'sources')
@@ -225,18 +252,18 @@ test('stage text animates in and respects reduced-motion preference', async ({
 test('sections below the journey reveal on scroll and stay visible with reduced motion', async ({
   page,
 }) => {
-  const architecture = page.locator('#architecture')
-  await page.goto('/#home')
-  await architecture.scrollIntoViewIfNeeded()
-  await expect(architecture).toHaveAttribute('data-scroll-revealed', 'true')
+  const howItWorks = page.locator('#how-it-works')
+  await page.goto('/')
+  await howItWorks.scrollIntoViewIfNeeded()
+  await expect(howItWorks).toHaveAttribute('data-scroll-revealed', 'true')
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload()
-  await expect(page.locator('#architecture')).toHaveAttribute(
+  await expect(page.locator('#how-it-works')).toHaveAttribute(
     'data-scroll-revealed',
     'true',
   )
-  await expect(page.locator('#architecture')).toHaveCSS('opacity', '1')
+  await expect(page.locator('#how-it-works')).toHaveCSS('opacity', '1')
 })
 
 test('mobile journey panels leave the scene focus visible above them', async ({
@@ -245,11 +272,109 @@ test('mobile journey panels leave the scene focus visible above them', async ({
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/#stage-3')
 
+  const scene = await page.locator('.sswh-scene').boundingBox()
   const panel = await page.getByTestId('stage-panel').boundingBox()
+  expect(scene).not.toBeNull()
   expect(panel).not.toBeNull()
-  if (!panel) throw new Error('Journey stage panel did not render')
+  if (!scene || !panel) throw new Error('Journey scene or stage panel did not render')
 
   expect(panel.y).toBeGreaterThan(844 * 0.5)
+  expect(panel.y).toBeGreaterThanOrEqual(scene.y + scene.height - 1)
+})
+
+test('landing page uses Newsreader + Orbitron typography, loads all images cleanly, has no horizontal overflow, and omits demo/dev labels', async ({
+  page,
+}) => {
+  test.setTimeout(90_000)
+  const consoleErrors: string[] = []
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') {
+      const text = msg.text()
+      if (!text.includes('ERR_INTERNET_DISCONNECTED')) {
+        consoleErrors.push(text)
+      }
+    }
+  })
+  page.on('pageerror', (err) => consoleErrors.push(err.message))
+
+  for (const viewport of [
+    { width: 320, height: 640 },
+    { width: 375, height: 812 },
+    { width: 768, height: 1024 },
+    { width: 1440, height: 900 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.goto('/#home')
+    await expect(page.getByTestId('journey-viewport')).toHaveAttribute(
+      'data-active-stage',
+      '0',
+      { timeout: 15_000 },
+    )
+
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    )
+    expect(overflow, `Horizontal overflow at ${viewport.width}px`).toBe(false)
+
+    const navLogin = page.locator('.sswh-nav__actions a.sswh-nav__login')
+    await expect(navLogin).toBeVisible()
+    await expect(navLogin).toHaveAttribute(
+      'href',
+      'https://sswh-dashboard.vercel.app/',
+    )
+  }
+
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.locator('.sswh-nav__links').getByRole('button', { name: 'Team' }).click()
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const mentors = document.getElementById('mentors')
+        if (!mentors) return false
+        const top = mentors.getBoundingClientRect().top
+        return top >= -10 && top <= window.innerHeight * 0.35
+      }),
+    )
+    .toBe(true)
+  const titleFont = await page
+    .locator('.landing-hero__title')
+    .evaluate((el) => getComputedStyle(el).fontFamily)
+  expect(titleFont).toMatch(/Newsreader/i)
+
+  const navFont = await page
+    .locator('.sswh-nav__links button')
+    .first()
+    .evaluate((el) => getComputedStyle(el).fontFamily)
+  expect(navFont).toMatch(/Orbitron/i)
+
+  // Scroll through sections so all sections, images, and cards are in view
+  for (const selector of [
+    '#home',
+    '#water-problem',
+    '#about-sswh',
+    '#system',
+    '#how-it-works',
+    '#features',
+    '#impact',
+    '#mentors',
+    '#team',
+    '#cta',
+    '#contact',
+  ]) {
+    await page.locator(selector).scrollIntoViewIfNeeded()
+    await expect(page.locator(selector)).toBeVisible()
+  }
+
+  const brokenImages = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('img'))
+      .filter((img) => !img.complete || img.naturalWidth === 0)
+      .map((img) => img.alt || img.src),
+  )
+  expect(brokenImages).toEqual([])
+
+  const visibleText = await page.evaluate(() => document.body.innerText)
+  expect(visibleText).not.toMatch(/\b(DEMO|PROTOTYPE|SYSTEM SIMULATION|DEVELOPMENT DEMO|SCROLL TO FOLLOW THE WATER)\b/i)
+  expect(consoleErrors).toEqual([])
 })
 
 test('the scene starts below the fixed navigation on desktop and mobile', async ({
@@ -283,13 +408,13 @@ test('stage jumps settle within 1.2 seconds and visit every scene in order', asy
       value: () => null,
     })
   })
-  await page.goto('/#home')
+  await page.goto('/')
   await expect(page.getByTestId('journey-viewport')).toHaveAttribute(
     'data-active-stage',
     '0',
     { timeout: 15_000 },
   )
-  await page.getByRole('button', { name: /explore platform/i }).click()
+  await page.locator('#hero-explore-system-btn').click()
   await expect(page.getByTestId('journey-viewport')).toHaveAttribute(
     'data-active-stage',
     '1',

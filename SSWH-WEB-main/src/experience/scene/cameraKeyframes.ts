@@ -72,13 +72,14 @@ export function sampleCameraLookTarget(
   output: Vector3,
   direction: Vector3,
   right: Vector3,
+  horizontalShiftRatio = 0.56,
 ): void {
   output.copy(focusTarget)
-  if (aspect < 0.8) return
+  if (aspect < 0.8 || horizontalShiftRatio <= 0) return
 
   direction.subVectors(focusTarget, cameraPosition)
   right.crossVectors(direction, worldUp).normalize()
   const horizontalHalfExtent =
     direction.length() * Math.tan(MathUtils.degToRad(42) / 2) * aspect
-  output.addScaledVector(right, -horizontalHalfExtent * 0.56)
+  output.addScaledVector(right, -horizontalHalfExtent * horizontalShiftRatio)
 }

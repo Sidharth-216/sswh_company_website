@@ -1,30 +1,28 @@
 .landing-shell {
   --sswh-nav-height: 4rem;
-  --landing-ink: #0e1b2a;
-  --landing-muted: #4a637d;
-  --landing-paper: #f4f8fb;
-  --landing-paper-light: #ffffff;
-  --landing-line: #d1e2f5;
-  --landing-navy: #0b1726;
-  --landing-navy-card: #12243a;
-  --landing-water: #73b9ee;
-  --landing-water-light: #86cefa;
-  --landing-primary: #5494da;
-  --landing-reuse: #3e9b5f;
-  background: var(--landing-paper);
-  color: var(--landing-ink);
+  --landing-teal: var(--sswh-dark-teal, #2F4F4F);
+  --landing-teal-deep: #1d3232;
+  --landing-teal-card: #243e3e;
+  --landing-slate: var(--sswh-slate-gray, #778899);
+  --landing-beige: var(--sswh-beige, #F5F5DC);
+  --landing-beige-soft: #fafae8;
+  --landing-light-blue: var(--sswh-light-blue, #ADD8E6);
+  --landing-sky-blue: var(--sswh-sky-blue, #87CEEB);
+  --landing-line-dark: rgb(173 216 230 / 26%);
+  --landing-line-light: rgb(119 136 153 / 36%);
+  background: var(--landing-teal-deep);
+  color: var(--landing-beige);
+  overflow-x: clip;
 }
 
-.landing-shell .font-serif {
-  font-family: var(--font-serif) !important;
-}
-
+.landing-shell .font-serif,
 .landing-shell .font-sans {
-  font-family: var(--font-sans) !important;
+  font-family: var(--font-editorial) !important;
 }
 
-.landing-shell .font-mono {
-  font-family: var(--font-mono) !important;
+.landing-shell .font-mono,
+.landing-shell button {
+  font-family: var(--font-tech) !important;
 }
 
 .landing-section-anchor {
@@ -68,10 +66,10 @@
 
 .landing-shell [data-scroll-reveal='true'] {
   opacity: 0;
-  transform: translateY(1.25rem);
+  transform: translateY(1rem);
   transition:
-    opacity 540ms ease,
-    transform 540ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 480ms ease,
+    transform 480ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .landing-shell [data-scroll-reveal='true'][data-scroll-revealed='true'] {
@@ -95,80 +93,10 @@
   }
 }
 
-/* Navigation bar — clean light architectural header */
-.landing-shell .sswh-nav {
-  z-index: 100;
-  color: var(--landing-ink);
-}
-
-.landing-shell .sswh-nav__bar {
-  height: var(--sswh-nav-height);
-  padding-inline: clamp(1rem, 3.8vw, 4rem);
-  border-color: var(--landing-line);
-  background: rgb(249 252 255 / 94%);
-  backdrop-filter: blur(1rem);
-}
-
-.landing-shell .sswh-nav__brand,
-.landing-shell .sswh-nav .sswh-nav__mobile-toggle {
-  color: var(--landing-ink);
-}
-
-.landing-shell .sswh-nav__brand img {
-  border-radius: 0.35rem;
-}
-
-.landing-shell .sswh-nav__brand small {
-  color: var(--landing-primary);
-}
-
-.landing-shell .sswh-nav__links button {
-  color: var(--landing-muted);
-  font-size: 0.64rem;
-  letter-spacing: 0.12em;
-}
-
-.landing-shell .sswh-nav__links button:hover,
-.landing-shell .sswh-nav__links button:focus-visible {
-  color: var(--landing-primary);
-}
-
-.landing-shell .sswh-nav .sswh-nav__get-started {
-  border-radius: 0.2rem;
-  background: var(--landing-primary);
-  color: #ffffff;
-  box-shadow: 0 0.35rem 1.1rem rgb(84 148 218 / 28%);
-}
-
-.landing-shell .sswh-nav .sswh-nav__get-started:hover {
-  background: #397dbd;
-}
-
-.landing-shell .sswh-nav__mobile-sheet {
-  inset-block-start: var(--sswh-nav-height);
-  border-color: var(--landing-line);
-  background: #f9fcff;
-  color: var(--landing-ink);
-}
-
-.landing-shell .sswh-nav__mobile-sheet nav button,
-.landing-shell .sswh-nav__stage-list button {
-  border-color: #e4effb;
-  color: #2c4660;
-}
-
-.landing-shell .sswh-nav__stage-list h2 {
-  color: var(--landing-primary);
-}
-
-.landing-shell .sswh-nav__stage-list button span {
-  color: var(--landing-primary);
-}
-
-/* Journey Viewport & Dusk Architectural Canvas */
+/* Journey Viewport & Dark Teal Architectural Backdrop */
 .landing-shell .sswh-journey__viewport {
-  background: #081523;
-  color: #f4f8fb;
+  background: var(--landing-teal-deep);
+  color: var(--landing-beige);
 }
 
 .landing-shell .sswh-journey__panel > .landing-hero {
@@ -181,24 +109,23 @@
   z-index: 1;
   inset: var(--sswh-nav-height) 0 0;
   background:
-    linear-gradient(180deg, rgb(7 19 32 / 64%) 0%, rgb(8 21 35 / 72%) 100%),
+    linear-gradient(175deg, rgb(29 50 50 / 78%) 0%, rgb(47 79 79 / 72%) 56%, rgb(24 41 41 / 86%) 100%),
     url('../assets/sswh-light-hero.webp') center 54% / cover no-repeat;
   opacity: var(--journey-intro-opacity, 1);
   pointer-events: none;
 }
 
 .landing-shell .sswh-scene {
-  inset: var(--sswh-nav-height) 0 0;
   background:
-    radial-gradient(ellipse at 70% 25%, rgb(84 148 218 / 22%), transparent 52%),
-    linear-gradient(155deg, #0b1e33 0%, #081523 58%, #050c15 100%);
+    radial-gradient(ellipse at 70% 25%, rgb(135 206 235 / 18%), transparent 52%),
+    linear-gradient(155deg, #274444 0%, #1b3030 58%, #142424 100%);
 }
 
 .landing-shell .sswh-scene canvas {
   display: block;
 }
 
-/* Hero Overlay */
+/* Hero Overlay & Standalone Section 1 Hero */
 .landing-hero {
   position: relative;
   display: flex;
@@ -208,9 +135,92 @@
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  padding: calc(var(--sswh-nav-height) + clamp(2.5rem, 8vh, 5.5rem)) clamp(1.25rem, 8vw, 8rem) 7.5rem;
-  color: #f4f8fb;
+  padding: calc(var(--sswh-nav-height) + clamp(2rem, 6vh, 4.5rem)) clamp(1rem, 6vw, 6rem) 6.5rem;
+  color: var(--landing-beige);
   user-select: text;
+}
+
+.landing-hero--standalone {
+  height: auto;
+  min-height: 100svh;
+  background: var(--landing-teal-deep);
+  border-bottom: 1px solid var(--landing-line-dark);
+  padding: calc(var(--sswh-nav-height) + clamp(2.5rem, 7vh, 5rem)) clamp(1rem, 6vw, 6rem) clamp(3.5rem, 8vh, 5.5rem);
+}
+
+.landing-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(175deg, rgb(29 50 50 / 78%) 0%, rgb(47 79 79 / 72%) 56%, rgb(24 41 41 / 86%) 100%),
+    url('../assets/sswh-light-hero.webp') center 54% / cover no-repeat;
+  pointer-events: none;
+}
+
+/* Section 4 Entry Bridge inside embedded 3D journey */
+.sswh-journey__bridge {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: min(100%, 46rem);
+  margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid rgb(173 216 230 / 32%);
+  border-radius: 0.35rem;
+  background: rgb(24 41 41 / 82%);
+  backdrop-filter: blur(1rem);
+  box-shadow: 0 1.25rem 3.5rem rgb(0 0 0 / 32%);
+  pointer-events: auto;
+}
+
+.sswh-journey__bridge-eyebrow {
+  color: var(--landing-sky-blue);
+  font: 700 0.68rem/1.4 var(--font-tech);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+
+.sswh-journey__bridge h2 {
+  margin: 0;
+  color: var(--landing-beige);
+  font: 400 clamp(2rem, 4.4vw, 3.25rem)/1.08 var(--font-editorial);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.sswh-journey__bridge p {
+  max-width: 36rem;
+  margin: 1rem auto 1.65rem;
+  color: #dceaea;
+  font: 400 clamp(0.95rem, 1.25vw, 1.08rem)/1.65 var(--font-editorial);
+}
+
+.sswh-journey__bridge-btn {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.78rem 1.5rem;
+  border: 1px solid rgb(135 206 235 / 60%);
+  border-radius: 0.25rem;
+  background: var(--landing-sky-blue);
+  color: #192d2d;
+  cursor: pointer;
+  font: 700 0.66rem/1 var(--font-tech);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.sswh-journey__bridge-btn:hover {
+  background: var(--landing-light-blue);
+  transform: translateY(-2px);
 }
 
 .landing-hero__content {
@@ -233,45 +243,46 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   max-width: 100%;
-  margin: 0 auto clamp(1.3rem, 3.5vh, 2.5rem);
-  color: #c2d7ec;
-  font: 500 0.66rem/1.5 var(--font-mono);
-  letter-spacing: 0.18em;
+  margin: 0 auto clamp(1rem, 2.8vh, 2rem);
+  color: var(--landing-light-blue);
+  font: 600 0.66rem/1.4 var(--font-tech);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .landing-hero__logo {
-  width: clamp(4.25rem, 7.5vw, 6rem);
-  height: clamp(4.25rem, 7.5vw, 6rem);
+  width: clamp(4.2rem, 7.2vw, 6rem);
+  height: clamp(4.2rem, 7.2vw, 6rem);
   flex: 0 0 auto;
   border-radius: 50%;
-  border: 2px solid rgb(134 206 250 / 45%);
-  background: #fff;
+  border: 2px solid rgb(173 216 230 / 65%);
+  background: var(--landing-beige);
   object-fit: cover;
-  box-shadow: 0 0 3rem rgb(84 148 218 / 32%);
+  box-shadow: 0 0 3rem rgb(135 206 235 / 32%);
 }
 
 .landing-hero__title {
   max-width: none;
   margin: 0;
-  color: #f4f8fb;
-  font: 400 clamp(3.1rem, 6.4vw, 6.2rem)/0.94 var(--font-serif);
-  letter-spacing: -0.03em;
+  color: var(--landing-beige);
+  font: 400 clamp(2.85rem, 6.4vw, 6rem)/0.96 var(--font-editorial);
+  letter-spacing: -0.02em;
   text-wrap: balance;
+  text-shadow: 0 4px 24px rgb(0 0 0 / 38%);
 }
 
 .landing-hero__title span {
-  color: var(--landing-water-light);
+  color: var(--landing-sky-blue);
   font-style: italic;
 }
 
 .landing-hero__description {
-  max-width: 39rem;
-  margin: clamp(1.25rem, 2.8vh, 1.85rem) auto 0;
-  color: #d0e1f0;
-  font: 300 clamp(0.95rem, 1.35vw, 1.12rem)/1.78 var(--font-sans);
+  max-width: 40rem;
+  margin: clamp(1.1rem, 2.5vh, 1.65rem) auto 0;
+  color: var(--landing-beige);
+  font: 400 clamp(1rem, 1.35vw, 1.2rem)/1.68 var(--font-editorial);
 }
 
 .landing-hero__actions {
@@ -279,22 +290,22 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.85rem;
-  margin-top: clamp(1.4rem, 3.8vh, 2.25rem);
+  margin-top: clamp(1.3rem, 3.2vh, 2rem);
 }
 
 .landing-hero__actions button {
   display: inline-flex;
-  min-height: 3.15rem;
+  min-height: 3rem;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
+  gap: 0.7rem;
   border: 1px solid transparent;
   border-radius: 0.25rem;
   cursor: pointer;
-  font: 600 0.67rem/1.2 var(--font-mono);
-  letter-spacing: 0.16em;
-  padding: 0.9rem 1.65rem;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  font: 700 0.68rem/1.2 var(--font-tech);
+  letter-spacing: 0.08em;
+  padding: 0.85rem 1.55rem;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
 .landing-hero__actions button:hover {
@@ -307,30 +318,30 @@
 }
 
 .landing-hero__primary {
-  background: var(--landing-primary);
-  color: #ffffff;
-  box-shadow: 0 0.75rem 2rem rgb(84 148 218 / 32%);
+  background: var(--landing-sky-blue);
+  color: #192d2d;
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 25%);
 }
 
 .landing-hero__primary:hover {
-  background: #397dbd;
+  background: var(--landing-light-blue);
 }
 
 .landing-hero__secondary {
-  border-color: rgb(134 206 250 / 38%) !important;
-  background: rgb(11 25 41 / 68%) !important;
-  color: #eef5fc !important;
+  border-color: rgb(173 216 230 / 48%) !important;
+  background: rgb(47 79 79 / 82%) !important;
+  color: var(--landing-beige) !important;
   backdrop-filter: blur(0.75rem);
 }
 
 .landing-hero__secondary:hover {
-  border-color: var(--landing-water-light) !important;
-  background: rgb(14 34 56 / 90%) !important;
-  color: var(--landing-water-light) !important;
+  border-color: var(--landing-sky-blue) !important;
+  background: rgb(35 60 60 / 95%) !important;
+  color: var(--landing-sky-blue) !important;
 }
 
 .landing-hero__secondary svg {
-  color: var(--landing-water-light);
+  color: var(--landing-sky-blue);
 }
 
 .landing-hero__status {
@@ -338,35 +349,35 @@
   z-index: 2;
   inset: auto 0 0;
   display: flex;
-  min-height: 4.5rem;
+  min-height: 4.25rem;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-top: 1px solid rgb(134 206 250 / 18%);
-  background: rgb(8 21 35 / 82%);
-  padding: 0.85rem clamp(1.25rem, 8vw, 8rem);
+  border-top: 1px solid var(--landing-line-dark);
+  background: rgb(27 48 48 / 90%);
+  padding: 0.8rem clamp(1rem, 6vw, 6rem);
   backdrop-filter: blur(1rem);
 }
 
 .landing-hero__status > div {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  font: 500 0.59rem/1.5 var(--font-mono);
-  letter-spacing: 0.12em;
+  gap: 0.45rem;
+  font: 500 0.58rem/1.4 var(--font-tech);
+  letter-spacing: 0.06em;
 }
 
 .landing-hero__status > div span {
-  color: #84a0bd;
+  color: var(--landing-light-blue);
 }
 
 .landing-hero__status > div strong {
-  color: #e6eff8;
-  font-weight: 500;
+  color: var(--landing-beige);
+  font-weight: 600;
 }
 
 .landing-hero__status > div:nth-child(2) strong {
-  color: var(--landing-water-light);
+  color: var(--landing-sky-blue);
 }
 
 .landing-hero__status button {
@@ -375,67 +386,37 @@
   gap: 0.45rem;
   border: 0;
   background: transparent;
-  color: #c2d7ec;
+  color: var(--landing-beige);
   cursor: pointer;
-  font: 500 0.59rem/1.5 var(--font-mono);
-  letter-spacing: 0.12em;
+  font: 600 0.6rem/1.4 var(--font-tech);
+  letter-spacing: 0.07em;
 }
 
 .landing-hero__status button:hover {
-  color: var(--landing-water-light);
+  color: var(--landing-sky-blue);
 }
 
 .landing-hero__status button svg {
-  width: 0.9rem;
-  height: 0.9rem;
-  color: var(--landing-water-light);
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--landing-sky-blue);
   animation: pulseSubtle 2.4s ease-in-out infinite;
-}
-
-/* Stage Panel Override in Landing Shell */
-.landing-shell .sswh-stage-panel {
-  width: min(100% - 2rem, 35rem);
-  max-height: min(72svh, 48rem);
-  margin: calc(var(--sswh-nav-height) + 2rem) auto 2rem clamp(1rem, 7.5vw, 8rem);
-  border: 1px solid rgb(134 206 250 / 28%);
-  border-left: 3px solid var(--landing-primary);
-  background: linear-gradient(155deg, rgb(10 24 40 / 94%), rgb(7 17 29 / 91%));
-  box-shadow: 0 2rem 5rem rgb(0 0 0 / 42%);
-}
-
-.landing-shell .sswh-stage-panel__eyebrow {
-  color: var(--landing-water-light);
-}
-
-.landing-shell .sswh-stage-panel h2 {
-  font-size: clamp(2.05rem, 4.1vw, 3.5rem);
-}
-
-.landing-shell .sswh-stage-panel__components,
-.landing-shell .sswh-stage-panel__details {
-  border-color: rgb(209 226 245 / 15%);
-}
-
-.landing-shell .sswh-stage-panel__components li,
-.landing-shell .sswh-stage-panel__details li {
-  border-color: rgb(134 206 250 / 26%);
-  background: rgb(84 148 218 / 10%);
 }
 
 /* IoT Dashboard Overlay (Stage 11) */
 .landing-shell .sswh-iot-dashboard {
   position: absolute;
   z-index: 3;
-  top: calc(var(--sswh-nav-height) + clamp(1rem, 3vh, 2rem));
-  right: clamp(3.75rem, 5.5vw, 5.5rem);
+  top: calc(var(--sswh-nav-height) + clamp(1rem, 2.5vh, 1.75rem));
+  right: clamp(3.75rem, 5vw, 5.25rem);
   width: min(26rem, 32vw);
   max-height: calc(100svh - var(--sswh-nav-height) - 4.5rem);
   overflow-y: auto;
   padding: 1.15rem;
-  border: 1px solid rgb(134 206 250 / 32%);
-  background: linear-gradient(155deg, rgb(11 26 43 / 95%), rgb(7 17 29 / 94%));
-  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 42%);
-  color: #eef5fc;
+  border: 1px solid rgb(173 216 230 / 36%);
+  background: linear-gradient(155deg, rgb(34 59 59 / 95%), rgb(24 42 42 / 94%));
+  box-shadow: 0 1.5rem 4rem rgb(0 0 0 / 48%);
+  color: var(--landing-beige);
   backdrop-filter: blur(1rem);
 }
 
@@ -450,37 +431,37 @@
 
 .sswh-iot-dashboard__status {
   gap: 0.6rem;
-  color: #9cb5cf;
-  font: 500 0.55rem/1.3 var(--font-mono);
-  letter-spacing: 0.1em;
+  color: var(--landing-light-blue);
+  font: 600 0.56rem/1.3 var(--font-tech);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .sswh-iot-dashboard__status > span:first-child {
   justify-content: flex-start;
   gap: 0.4rem;
-  color: #18a878;
+  color: var(--landing-sky-blue);
 }
 
 .sswh-iot-dashboard__status i {
   width: 0.44rem;
   height: 0.44rem;
   border-radius: 50%;
-  background: #18a878;
-  box-shadow: 0 0 0.65rem rgb(24 168 120 / 75%);
+  background: var(--landing-sky-blue);
+  box-shadow: 0 0 0.65rem rgb(135 206 235 / 75%);
 }
 
 .sswh-iot-dashboard h2 {
-  margin: 0.7rem 0 0;
-  color: #f4f8fb;
-  font: 400 clamp(1.2rem, 1.65vw, 1.6rem)/1.15 var(--font-serif);
+  margin: 0.65rem 0 0;
+  color: var(--landing-beige);
+  font: 500 clamp(1.3rem, 1.7vw, 1.65rem)/1.2 var(--font-editorial);
 }
 
 .sswh-iot-dashboard__gateway,
 .sswh-iot-dashboard__footer {
-  margin: 0.3rem 0 0;
-  color: #9cb5cf;
-  font: 400 0.6rem/1.45 var(--font-mono);
+  margin: 0.35rem 0 0;
+  color: var(--landing-light-blue);
+  font: 400 0.58rem/1.45 var(--font-tech);
 }
 
 .sswh-iot-dashboard__readings {
@@ -495,8 +476,8 @@
   gap: 0.22rem;
   min-width: 0;
   padding: 0.55rem 0.6rem;
-  border: 1px solid rgb(134 206 250 / 16%);
-  background: rgb(84 148 218 / 8%);
+  border: 1px solid rgb(173 216 230 / 24%);
+  background: rgb(47 79 79 / 65%);
 }
 
 .sswh-iot-dashboard__reading:last-child {
@@ -504,27 +485,27 @@
 }
 
 .sswh-iot-dashboard__reading > span:first-child {
-  color: #9cb5cf;
-  font: 500 0.55rem/1.3 var(--font-mono);
-  letter-spacing: 0.05em;
+  color: var(--landing-light-blue);
+  font: 600 0.54rem/1.3 var(--font-tech);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .sswh-iot-dashboard__reading strong {
-  color: #f4f8fb;
-  font: 500 clamp(0.95rem, 1.35vw, 1.25rem)/1 var(--font-mono);
+  color: var(--landing-beige);
+  font: 700 clamp(0.95rem, 1.25vw, 1.18rem)/1.1 var(--font-tech);
   white-space: nowrap;
 }
 
 .sswh-iot-dashboard__reading strong small {
-  color: #b7cee4;
-  font-size: 0.58em;
+  color: var(--landing-sky-blue);
+  font-size: 0.62em;
 }
 
 .sswh-iot-dashboard__reading > span:last-child {
   overflow: hidden;
-  color: var(--landing-water-light);
-  font: 400 0.52rem/1.3 var(--font-mono);
+  color: var(--landing-sky-blue);
+  font: 400 0.72rem/1.3 var(--font-editorial);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -532,18 +513,18 @@
 .sswh-iot-dashboard__chart {
   margin-top: 0.75rem;
   padding-top: 0.65rem;
-  border-top: 1px solid rgb(134 206 250 / 16%);
+  border-top: 1px solid var(--landing-line-dark);
 }
 
 .sswh-iot-dashboard__chart > div {
   gap: 0.75rem;
-  color: #9cb5cf;
-  font: 500 0.56rem/1.3 var(--font-mono);
+  color: var(--landing-light-blue);
+  font: 600 0.56rem/1.3 var(--font-tech);
 }
 
 .sswh-iot-dashboard__chart strong {
-  color: var(--landing-water-light);
-  font-weight: 500;
+  color: var(--landing-sky-blue);
+  font-weight: 700;
 }
 
 .sswh-iot-dashboard__chart svg {
@@ -551,348 +532,359 @@
   width: 100%;
   height: 2.35rem;
   margin-top: 0.4rem;
-  color: var(--landing-water-light);
+  color: var(--landing-sky-blue);
   overflow: visible;
 }
 
 .sswh-iot-dashboard__footer-row {
   gap: 0.5rem;
-  margin-top: 0.45rem;
+  margin-top: 0.5rem;
   padding-top: 0.55rem;
-  border-top: 1px solid rgb(255 255 255 / 10%);
+  border-top: 1px solid rgb(173 216 230 / 18%);
 }
 
 .sswh-iot-dashboard__footer {
   margin: 0;
-  font-size: 0.53rem;
+  font-size: 0.54rem;
 }
 
 .sswh-iot-dashboard__cta {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.38rem 0.65rem;
-  border: 1px solid rgb(84 148 218 / 45%);
-  background: rgb(84 148 218 / 20%);
-  color: #f4f8fb;
-  font: 600 0.55rem/1 var(--font-mono);
-  letter-spacing: 0.08em;
+  padding: 0.42rem 0.72rem;
+  border: 1px solid rgb(135 206 235 / 55%);
+  background: var(--landing-sky-blue);
+  color: #192d2d;
+  font: 700 0.56rem/1 var(--font-tech);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
   transition: background-color 160ms ease;
 }
 
 .sswh-iot-dashboard__cta:hover {
-  background: var(--landing-primary);
+  background: var(--landing-light-blue);
 }
 
-/* Telemetry Ribbon */
+/* ============================================================================
+   UNIFIED BRAND SECTIONS: Alternating Dark Teal (#2F4F4F) & Beige (#F5F5DC)
+   with Light Blue (#ADD8E6), Sky Blue (#87CEEB), and Slate Gray (#778899)
+   ============================================================================ */
+
+/* Telemetry Ribbon — Dark Teal */
 .landing-shell .landing-telemetry {
-  border-color: rgb(134 206 250 / 18%);
+  border-color: var(--landing-line-dark);
   background:
-    radial-gradient(ellipse at 50% 0%, rgb(84 148 218 / 22%), transparent 60%),
-    var(--landing-navy);
-  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+    radial-gradient(ellipse at 50% 0%, rgb(173 216 230 / 14%), transparent 60%),
+    #243d3d;
+  padding-block: clamp(3.25rem, 6vw, 5rem);
 }
 
 .landing-shell .landing-telemetry > div > div:first-child {
-  border-color: rgb(134 206 250 / 18%);
+  border-color: var(--landing-line-dark);
+}
+
+.landing-shell .landing-telemetry h2,
+.landing-shell .landing-telemetry .text-white {
+  color: var(--landing-beige) !important;
+}
+
+.landing-shell .landing-telemetry .text-slate-400 {
+  color: var(--landing-light-blue) !important;
 }
 
 .landing-shell .landing-telemetry a.group {
-  border-color: rgb(134 206 250 / 18%);
-  border-radius: 0.2rem;
-  background: rgb(255 255 255 / 4%);
+  border-color: var(--landing-line-dark);
+  border-radius: 0.25rem;
+  background: rgb(47 79 79 / 68%);
   transition: border-color 220ms ease, background-color 220ms ease, transform 220ms ease;
 }
 
 .landing-shell .landing-telemetry a.group:hover {
-  border-color: var(--landing-water-light);
-  background: rgb(84 148 218 / 10%);
+  border-color: var(--landing-sky-blue);
+  background: rgb(47 79 79 / 95%);
   transform: translateY(-2px);
 }
 
-/* Architectural Light / Navy Alternating Sections */
 .landing-shell #architecture,
 .landing-shell #capabilities,
 .landing-shell #business,
-.landing-shell #impact,
 .landing-shell #mentors,
 .landing-shell #team {
-  padding-block: clamp(4.5rem, 8.5vw, 7.5rem);
+  padding-block: clamp(4rem, 7.5vw, 6.5rem);
 }
 
+/* Platform Architecture — Beige (#F5F5DC) light section */
 .landing-shell #architecture {
-  border-color: var(--landing-line) !important;
-  background: var(--landing-paper) !important;
-  color: var(--landing-ink);
+  border-color: var(--landing-line-light) !important;
+  background: var(--landing-beige) !important;
+  color: var(--landing-teal);
 }
 
-.landing-shell #architecture .text-white,
-.landing-shell #architecture .text-slate-300,
-.landing-shell #architecture .text-slate-400,
-.landing-shell #architecture .text-slate-600 {
-  color: var(--landing-ink) !important;
-}
-
-.landing-shell #architecture .text-slate-400 {
-  color: var(--landing-muted) !important;
-}
-
+.landing-shell #architecture h2,
+.landing-shell #architecture h3,
+.landing-shell #architecture .text-slate-900,
+.landing-shell #architecture .text-slate-800,
 .landing-shell #architecture [class*='dark:text-white'] {
-  color: var(--landing-ink) !important;
+  color: var(--landing-teal) !important;
 }
 
+.landing-shell #architecture p,
+.landing-shell #architecture .text-slate-600 {
+  color: #3d5656 !important;
+}
+
+.landing-shell #architecture .text-\[\#397DBD\],
 .landing-shell #architecture [class*='dark:text-[#5494DA]'],
 .landing-shell #architecture [class*='dark:text-[#73B9EE]'],
 .landing-shell #architecture [class*='dark:text-[#86CEFA]'] {
-  color: #397dbd !important;
-}
-
-.landing-shell #architecture .grid.grid-cols-1 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 clamp(2rem, 5vw, 5rem);
-  border-top: 1px solid var(--landing-line);
+  color: #264141 !important;
 }
 
 .landing-shell #architecture .grid.grid-cols-1 > div {
-  min-height: 18rem;
-  border: 0;
-  border-bottom: 1px solid var(--landing-line);
-  border-radius: 0;
-  background: transparent !important;
-  box-shadow: none;
-  padding: 2rem 0;
+  border-color: var(--landing-line-light) !important;
+  background: #fafae8 !important;
+  color: var(--landing-teal);
+  box-shadow: 0 0.6rem 1.8rem rgb(47 79 79 / 8%);
 }
 
+.landing-shell #architecture .grid.grid-cols-1 > div:hover {
+  border-color: var(--landing-teal) !important;
+}
+
+.landing-shell #architecture .grid.grid-cols-1 > div .bg-slate-100 {
+  background: var(--landing-light-blue) !important;
+  color: var(--landing-teal) !important;
+}
+
+.landing-shell #architecture .grid.grid-cols-1 > div a {
+  color: var(--landing-teal) !important;
+}
+
+/* Command Center Card 06 inside Architecture — Dark Teal */
 .landing-shell #architecture .grid.grid-cols-1 > div:last-child {
-  border: 1px solid rgb(84 148 218 / 35%);
-  background: var(--landing-navy) !important;
-  padding: 2rem;
+  border: 1px solid rgb(47 79 79 / 60%) !important;
+  background: var(--landing-teal) !important;
 }
 
-.landing-shell #architecture .grid.grid-cols-1 > div:last-child .text-white,
-.landing-shell #architecture .grid.grid-cols-1 > div:last-child .text-slate-300 {
-  color: #eef5fc !important;
-}
-
+.landing-shell #architecture .grid.grid-cols-1 > div:last-child h3,
+.landing-shell #architecture .grid.grid-cols-1 > div:last-child p,
 .landing-shell #architecture .grid.grid-cols-1 > div:last-child [class*='dark:text-white'] {
-  color: #eef5fc !important;
+  color: var(--landing-beige) !important;
 }
 
-.landing-shell #architecture .grid.grid-cols-1 > div:last-child .text-slate-600 {
-  color: #b7cee4 !important;
+.landing-shell #architecture .grid.grid-cols-1 > div:last-child [class*='text-[#397DBD]'] {
+  color: var(--landing-sky-blue) !important;
 }
 
-.landing-shell #architecture .border-white\/10,
-.landing-shell #architecture [class*='border-slate-200'] {
-  border-color: var(--landing-line) !important;
+.landing-shell #architecture .grid.grid-cols-1 > div:last-child a {
+  background: var(--landing-sky-blue) !important;
+  color: #192d2d !important;
 }
 
-.landing-shell #architecture .grid.grid-cols-1 > div:last-child .border-white\/10 {
-  border-color: rgb(134 206 250 / 20%) !important;
+.landing-shell #architecture .grid.grid-cols-1 > div:last-child a:hover {
+  background: var(--landing-light-blue) !important;
 }
 
-/* Capabilities / Technology */
+/* System Capabilities / Technology — Dark Teal */
 .landing-shell #capabilities,
 .landing-shell #technology {
-  border-color: var(--landing-line) !important;
-  background: var(--landing-paper-light) !important;
+  border-color: var(--landing-line-dark) !important;
+  background: #284343 !important;
+  color: var(--landing-beige);
 }
 
-.landing-shell #capabilities .text-white,
-.landing-shell #capabilities .text-slate-300,
-.landing-shell #capabilities .text-slate-400 {
-  color: var(--landing-ink) !important;
-}
-
-.landing-shell #capabilities .text-slate-400,
-.landing-shell #capabilities .text-slate-500 {
-  color: var(--landing-muted) !important;
+.landing-shell #capabilities h2,
+.landing-shell #capabilities h3,
+.landing-shell #capabilities h4 {
+  color: var(--landing-beige) !important;
 }
 
 .landing-shell #capabilities .grid > div {
-  border-color: var(--landing-line) !important;
+  border-color: var(--landing-line-dark) !important;
   border-radius: 0.25rem;
-  background: #ffffff !important;
-  box-shadow: 0 0.75rem 2.25rem rgb(14 27 42 / 5%);
-  transition: border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+  background: #213737 !important;
+  box-shadow: 0 0.75rem 2.25rem rgb(0 0 0 / 22%);
+  transition: border-color 200ms ease, transform 200ms ease;
 }
 
 .landing-shell #capabilities .grid > div:hover {
-  border-color: var(--landing-primary) !important;
+  border-color: var(--landing-sky-blue) !important;
   transform: translateY(-2px);
-  box-shadow: 0 1.2rem 2.8rem rgb(84 148 218 / 12%);
 }
 
-.landing-shell #capabilities [class*='bg-slate-950/'],
-.landing-shell #capabilities [class*='bg-white/5'] {
-  background: #eff6fc !important;
+.landing-shell #capabilities .text-slate-300,
+.landing-shell #capabilities .text-slate-400,
+.landing-shell #capabilities .text-slate-500 {
+  color: #dceaea !important;
 }
 
-.landing-shell #capabilities .border-white\/10,
-.landing-shell #capabilities .border-white\/5 {
-  border-color: var(--landing-line) !important;
-}
-
-/* Business / Sustainability */
+/* Business Opportunity / Sustainability — Beige (#F5F5DC) */
 .landing-shell #business {
-  border-color: var(--landing-line) !important;
-  background: #eaf2fa !important;
+  border-color: var(--landing-line-light) !important;
+  background: var(--landing-beige) !important;
+  color: var(--landing-teal);
 }
 
+.landing-shell #business h2,
+.landing-shell #business h3,
 .landing-shell #business .text-white,
-.landing-shell #business .text-slate-300,
-.landing-shell #business .text-slate-400,
 .landing-shell #business .text-slate-200 {
-  color: var(--landing-ink) !important;
+  color: var(--landing-teal) !important;
 }
 
+.landing-shell #business p,
+.landing-shell #business .text-slate-300,
 .landing-shell #business .text-slate-400 {
-  color: var(--landing-muted) !important;
+  color: #3d5656 !important;
 }
 
-.landing-shell #business [class*='bg-slate-950/'],
-.landing-shell #business [class*='bg-white/5'] {
-  background: rgb(255 255 255 / 88%) !important;
-}
-
-.landing-shell #business .border-white\/10,
-.landing-shell #business .border-white\/5 {
-  border-color: var(--landing-line) !important;
+.landing-shell #business .text-\[\#73B9EE\],
+.landing-shell #business .text-\[\#5494DA\] {
+  color: #244040 !important;
 }
 
 .landing-shell #business .gap-20 {
-  gap: clamp(1rem, 3vw, 2.5rem);
+  gap: clamp(1rem, 3vw, 2.25rem);
+}
+
+.landing-shell #business .grid > div {
+  border-color: var(--landing-line-light) !important;
+  background: #fafae8 !important;
 }
 
 .landing-shell #business .p-8.sm\:p-10 {
-  border-color: rgb(84 148 218 / 30%);
-  border-radius: 0.25rem;
-  background: var(--landing-navy) !important;
-  padding: clamp(1.5rem, 4vw, 3rem);
+  border-color: rgb(47 79 79 / 50%) !important;
+  background: var(--landing-teal) !important;
+  padding: clamp(1.5rem, 3.8vw, 2.75rem);
 }
 
+.landing-shell #business .p-8.sm\:p-10 h3,
+.landing-shell #business .p-8.sm\:p-10 p,
+.landing-shell #business .p-8.sm\:p-10 span,
 .landing-shell #business .p-8.sm\:p-10 .text-white,
-.landing-shell #business .p-8.sm\:p-10 .text-slate-300,
-.landing-shell #business .p-8.sm\:p-10 .text-slate-200 {
-  color: #eef5fc !important;
+.landing-shell #business .p-8.sm\:p-10 .text-slate-200,
+.landing-shell #business .p-8.sm\:p-10 .text-slate-300 {
+  color: var(--landing-beige) !important;
+}
+
+.landing-shell #business .p-8.sm\:p-10 .text-\[\#73B9EE\],
+.landing-shell #business .p-8.sm\:p-10 .text-\[\#86CEFA\] {
+  color: var(--landing-sky-blue) !important;
 }
 
 .landing-shell #business .p-8.sm\:p-10 [class*='bg-white/5'] {
-  background: rgb(84 148 218 / 10%) !important;
+  background: rgb(27 48 48 / 68%) !important;
+  border-color: rgb(173 216 230 / 24%) !important;
 }
 
-.landing-shell #business .p-8.sm\:p-10 .border-white\/10,
-.landing-shell #business .p-8.sm\:p-10 .border-white\/5 {
-  border-color: rgb(134 206 250 / 18%) !important;
-}
+/* Future Impact styles handled cleanly by ApplicationsImpactSection */
 
-/* Future Impact (Deep Architectural Navy) */
-.landing-shell #impact {
-  border-color: rgb(134 206 250 / 16%) !important;
-  background:
-    radial-gradient(ellipse at 95% 0%, rgb(84 148 218 / 20%), transparent 45%),
-    var(--landing-navy) !important;
-}
-
-.landing-shell #impact [class*='bg-slate-950/'],
-.landing-shell #impact [class*='bg-white/5'] {
-  background: rgb(255 255 255 / 5%) !important;
-}
-
-.landing-shell #impact .border-white\/10,
-.landing-shell #impact .border-white\/5 {
-  border-color: rgb(134 206 250 / 18%) !important;
-}
-
-/* Mentors */
+/* Mentors — Beige (#F5F5DC) light section */
 .landing-shell #mentors {
-  background: var(--landing-paper) !important;
-  color: var(--landing-ink);
+  background: var(--landing-beige) !important;
+  color: var(--landing-teal);
+  border-color: var(--landing-line-light) !important;
 }
 
-.landing-shell #mentors .text-white,
-.landing-shell #mentors .text-slate-300 {
-  color: var(--landing-ink) !important;
+.landing-shell #mentors > div > div:first-child h2 {
+  color: var(--landing-teal) !important;
 }
 
-.landing-shell #mentors .text-slate-400,
-.landing-shell #mentors .text-slate-500 {
-  color: var(--landing-muted) !important;
+.landing-shell #mentors > div > div:first-child p {
+  color: #3d5656 !important;
 }
 
-.landing-shell #mentors [class*='bg-slate-950/'] {
-  background: #ffffff !important;
+.landing-shell #mentors > div > div:first-child .text-\[\#5494DA\] {
+  color: #244040 !important;
 }
 
-.landing-shell #mentors .border-white\/10 {
-  border-color: var(--landing-line) !important;
-}
-
-/* Team */
+/* Team — Dark Teal */
 .landing-shell #team {
-  border-color: rgb(134 206 250 / 16%) !important;
-  background: #0d1d30 !important;
+  border-color: var(--landing-line-dark) !important;
+  background: #284343 !important;
+}
+
+.landing-shell #team h2,
+.landing-shell #team h3 {
+  color: var(--landing-beige) !important;
 }
 
 .landing-shell #team [class*='bg-slate-950/'] {
-  background: #12263f !important;
+  background: #203737 !important;
 }
 
 .landing-shell #team .border-white\/10 {
-  border-color: rgb(134 206 250 / 18%) !important;
+  border-color: var(--landing-line-dark) !important;
 }
 
-/* Final CTA & Footer */
+.landing-shell #team .text-slate-300,
+.landing-shell #team .text-slate-400,
+.landing-shell #team .text-slate-500 {
+  color: #dceaea !important;
+}
+
+/* Final CTA & Footer — Deep Dark Teal */
 .landing-shell .landing-final-cta {
-  border-color: rgb(134 206 250 / 18%);
+  border-color: var(--landing-line-dark);
   background:
-    radial-gradient(ellipse at 50% 0%, rgb(84 148 218 / 26%), transparent 55%),
-    #091727;
-  padding: clamp(5rem, 9vw, 8.5rem) 1.25rem;
+    radial-gradient(ellipse at 50% 0%, rgb(135 206 235 / 16%), transparent 55%),
+    #1f3636;
+  padding: clamp(4.5rem, 8vw, 7.5rem) 1.25rem;
 }
 
-.landing-shell .landing-final-cta .text-white,
-.landing-shell .landing-final-cta .text-slate-300 {
-  color: #eef5fc !important;
+.landing-shell .landing-final-cta h2 {
+  color: var(--landing-beige) !important;
 }
 
-.landing-shell .landing-final-cta .text-slate-300 {
-  color: #bfd4e8 !important;
+.landing-shell .landing-final-cta p {
+  color: #dceaea !important;
 }
 
 .landing-shell .landing-final-cta button {
   border-radius: 0.25rem;
-  background: var(--landing-primary);
-  color: #ffffff;
+  background: var(--landing-sky-blue);
+  color: #192d2d;
 }
 
 .landing-shell .landing-final-cta button:hover {
-  background: #397dbd;
+  background: var(--landing-light-blue);
 }
 
 .landing-shell .landing-footer-section {
-  border-color: rgb(134 206 250 / 16%);
-  background: #06101c;
+  border-color: var(--landing-line-dark);
+  background: #172929;
 }
 
 .landing-shell .landing-footer-section .text-white {
-  color: #eef5fc !important;
+  color: var(--landing-beige) !important;
 }
 
 .landing-shell .landing-footer-section .text-slate-400,
 .landing-shell .landing-footer-section .text-slate-500 {
-  color: #9bb3cb !important;
+  color: #c8dede !important;
 }
 
-.landing-shell .landing-footer-section .border-white\/10 {
-  border-color: rgb(134 206 250 / 16%) !important;
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS (Mobile 320–767px, Tablet 768–1023px)
+   ============================================================================ */
+@media (max-width: 1023px) {
+  .landing-shell .sswh-iot-dashboard {
+    position: static;
+    width: 100%;
+    max-height: none;
+    padding: 1rem;
+  }
+
+  .landing-shell #architecture .grid.grid-cols-1 {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 767px) {
   .landing-shell .sswh-nav__bar {
-    padding-inline: 1rem;
+    padding-inline: 0.9rem;
   }
 
   .landing-shell .sswh-nav__brand small {
@@ -900,8 +892,16 @@
   }
 
   .landing-hero {
-    justify-content: flex-start;
-    padding: calc(var(--sswh-nav-height) + 10.5rem) 1.25rem 6.5rem;
+    justify-content: center;
+    padding: calc(var(--sswh-nav-height) + 1.25rem) 1rem 6rem;
+  }
+
+  .landing-hero--standalone {
+    padding: calc(var(--sswh-nav-height) + 2rem) 1rem 3rem;
+  }
+
+  .sswh-journey__bridge {
+    padding: 1.4rem 1.15rem;
   }
 
   .landing-shell .sswh-journey__panel--hero {
@@ -909,29 +909,29 @@
   }
 
   .landing-hero__identity {
-    max-width: 19rem;
+    max-width: 100%;
     align-items: center;
     font-size: 0.56rem;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.06em;
   }
 
   .landing-hero__logo {
-    width: 4.1rem;
-    height: 4.1rem;
+    width: 3.75rem;
+    height: 3.75rem;
   }
 
   .landing-hero__title {
-    max-width: 13.5ch;
+    max-width: 100%;
     margin-inline: auto;
-    font-size: clamp(2.55rem, 11vw, 4.3rem);
-    line-height: 0.96;
+    font-size: clamp(2.15rem, 9.2vw, 3.25rem);
+    line-height: 1.04;
   }
 
   .landing-hero__description {
-    max-width: 34rem;
+    max-width: 32rem;
     margin-inline: auto;
-    font-size: 0.9rem;
-    line-height: 1.65;
+    font-size: 0.94rem;
+    line-height: 1.6;
   }
 
   .landing-hero__actions {
@@ -940,99 +940,33 @@
   }
 
   .landing-hero__actions button {
-    min-height: 3rem;
+    min-height: 2.9rem;
+    font-size: 0.64rem;
+    padding: 0.75rem 1.25rem;
     justify-content: center;
   }
 
   .landing-hero__status {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.6rem 1rem;
-    min-height: 5.2rem;
-    padding: 0.75rem 1.25rem;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 0.75rem;
+    min-height: 4rem;
+    padding: 0.65rem 1rem;
   }
 
   .landing-hero__status > div {
-    gap: 0.3rem;
-    font-size: 0.52rem;
+    gap: 0.25rem;
+    font-size: 0.54rem;
   }
 
+  .landing-hero__status > div:nth-child(2),
   .landing-hero__status > div:nth-child(3) {
     display: none;
   }
 
   .landing-hero__status button {
     justify-self: end;
-    font-size: 0.5rem;
-    letter-spacing: 0.08em;
-  }
-
-  .landing-shell .sswh-stage-panel {
-    width: calc(100% - 2rem);
-    max-height: min(38svh, 20rem);
-    margin: 0 1rem 1rem;
-    padding: 1.1rem;
-  }
-
-  .landing-shell .sswh-stage-panel h2 {
-    font-size: clamp(1.75rem, 7.6vw, 2.3rem);
-  }
-
-  .landing-shell .sswh-iot-dashboard {
-    top: calc(var(--sswh-nav-height) + 0.75rem);
-    right: 3.25rem;
-    width: min(14.5rem, calc(100vw - 4.75rem));
-    padding: 0.7rem;
-  }
-
-  .sswh-iot-dashboard__status {
-    font-size: 0.46rem;
-    letter-spacing: 0.06em;
-  }
-
-  .sswh-iot-dashboard h2 {
-    margin-top: 0.5rem;
-    font-size: 1rem;
-  }
-
-  .sswh-iot-dashboard__gateway {
-    font-size: 0.48rem;
-  }
-
-  .sswh-iot-dashboard__readings {
-    gap: 0.35rem;
-    margin-top: 0.55rem;
-  }
-
-  .sswh-iot-dashboard__reading {
-    gap: 0.16rem;
-    padding: 0.38rem;
-  }
-
-  .sswh-iot-dashboard__reading > span:first-child {
-    font-size: 0.45rem;
-  }
-
-  .sswh-iot-dashboard__reading strong {
-    font-size: 0.9rem;
-  }
-
-  .sswh-iot-dashboard__reading > span:last-child {
-    font-size: 0.43rem;
-  }
-
-  .sswh-iot-dashboard__chart {
-    margin-top: 0.5rem;
-    padding-top: 0.42rem;
-  }
-
-  .sswh-iot-dashboard__chart > div {
-    font-size: 0.48rem;
-  }
-
-  .sswh-iot-dashboard__chart svg {
-    height: 1.6rem;
-    margin-top: 0.25rem;
+    font-size: 0.54rem;
   }
 
   .sswh-iot-dashboard__footer-row {
@@ -1040,30 +974,12 @@
     align-items: flex-start;
   }
 
-  .landing-shell .sswh-progress-rail {
-    top: auto;
-    bottom: 2.85rem;
-  }
-
-  .landing-shell #architecture .grid.grid-cols-1 {
-    grid-template-columns: 1fr;
-  }
-
-  .landing-shell #architecture .grid.grid-cols-1 > div {
-    min-height: 0;
-    padding-block: 1.5rem;
-  }
-
-  .landing-shell #architecture .grid.grid-cols-1 > div:last-child {
-    padding: 1.5rem;
-  }
-
   .landing-shell #business .p-8.sm\:p-10 {
     padding: 1.25rem;
   }
 
   .landing-shell #mentors .h-\[520px\] {
-    height: min(120vw, 32rem);
+    height: min(110vw, 28rem);
   }
 
   .landing-shell .sswh-scene--static .sswh-scene__building {
@@ -1083,38 +999,6 @@
 
   .landing-hero__status > div {
     flex-direction: column;
-  }
-}
-
-@media (max-width: 767px) and (max-height: 720px) {
-  .landing-hero {
-    padding-top: calc(var(--sswh-nav-height) + 6.5rem);
-  }
-
-  .landing-hero__identity {
-    margin-bottom: 1rem;
-  }
-
-  .landing-hero__title {
-    font-size: clamp(2.35rem, 10vw, 3.8rem);
-  }
-
-  .landing-hero__description {
-    margin-top: 1rem;
-    font-size: 0.82rem;
-  }
-
-  .landing-hero__actions {
-    gap: 0.5rem;
-    margin-top: 1rem;
-  }
-
-  .landing-hero__actions button {
-    min-height: 2.7rem;
-  }
-
-  .landing-hero__status {
-    min-height: 4.5rem;
   }
 }
 

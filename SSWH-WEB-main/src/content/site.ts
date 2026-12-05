@@ -2,11 +2,10 @@ import { stages } from './stages'
 
 export const siteNavigation = [
   { label: 'Home', anchor: 'home' },
-  { label: 'Our System', anchor: 'system' },
-  { label: 'IoT Monitoring', anchor: 'iot' },
-  { label: 'Technology', anchor: 'technology' },
-  { label: 'Sustainability', anchor: 'sustainability' },
-  { label: 'About', anchor: 'about' },
+  { label: 'About SSWH', anchor: 'about-sswh' },
+  { label: 'The System', anchor: 'system' },
+  { label: 'Impact', anchor: 'impact' },
+  { label: 'Team', anchor: 'mentors' },
   { label: 'Contact', anchor: 'contact' },
 ] as const
 

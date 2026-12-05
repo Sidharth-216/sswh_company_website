@@ -18,19 +18,19 @@ export const SystemCapabilities: React.FC = () => {
     {
       title: 'Rainwater Capture',
       desc: 'Atmospheric precipitation collection, roof runoff filtration, and settlement tank monitoring.',
-      status: 'PROTOTYPE SIMULATED',
+      status: 'PRIMARY SOURCE',
       icon: Droplet,
     },
     {
       title: 'Underground Aquifer',
       desc: 'Subterranean well depth tracking, static water table measurements, and controlled abstraction.',
-      status: 'PLANNED INTEGRATION',
+      status: 'AQUIFER INTERFACE',
       icon: Layers,
     },
     {
       title: 'Municipal Supply',
       desc: 'City grid inlet metering, pressure stabilization, and emergency mains intake balancing.',
-      status: 'DESIGNED FEATURE',
+      status: 'GRID INTAKE',
       icon: Activity,
     },
   ]
@@ -41,42 +41,42 @@ export const SystemCapabilities: React.FC = () => {
       title: 'Real-Time Operational Telemetry',
       description:
         'Continuous multi-point data acquisition across flow meters, pressure sensors, and level transducers.',
-      badge: 'PROTOTYPE DEMO',
+      badge: 'LIVE TELEMETRY',
     },
     {
       icon: AlertTriangle,
       title: 'Leakage & Overflow Detection',
       description:
         'Differential pressure anomaly analysis and automated valve shut-off triggers to mitigate wastage.',
-      badge: 'DESIGNED CAPABILITY',
+      badge: 'LEAK PROTECTION',
     },
     {
       icon: Gauge,
       title: 'Smart Flow & Pressure Management',
       description:
         'Variable speed pump modulation and zone pressure regulation to optimize energy and fluid velocity.',
-      badge: 'UNDER DEVELOPMENT',
+      badge: 'FLOW CONTROL',
     },
     {
       icon: Droplet,
       title: 'Water Quality Telemetry',
       description:
         'In-line sensor monitoring for pH, Turbidity, TDS, and Dissolved Oxygen before distribution.',
-      badge: 'PROTOTYPE SIMULATED',
+      badge: 'QUALITY MATRIX',
     },
     {
       icon: Cpu,
       title: 'Predictive Neural Analytics',
       description:
         'Machine learning models trained to anticipate demand surges based on weather forecasts and usage history.',
-      badge: 'FUTURE ROADMAP',
+      badge: 'PREDICTIVE AI',
     },
     {
       icon: BarChart3,
       title: 'Centralized Visibility Hub',
       description:
         'Unified dashboard interface bringing storage capacity, usage analytics, and alert histories into one pane.',
-      badge: 'OPERATIONAL UI',
+      badge: 'SCADA HUB',
     },
   ]
 

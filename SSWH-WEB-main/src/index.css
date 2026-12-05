@@ -1,9 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --sswh-dark-teal: #2F4F4F;
+  --sswh-slate-gray: #778899;
+  --sswh-beige: #F5F5DC;
+  --sswh-light-blue: #ADD8E6;
+  --sswh-sky-blue: #87CEEB;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-tech: 'Orbitron', sans-serif;
+  --font-serif: var(--font-editorial);
+  --font-sans: var(--font-editorial);
+  --font-mono: var(--font-tech);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-tech {
+  font-family: var(--font-tech);
 }
 
 .font-serif {

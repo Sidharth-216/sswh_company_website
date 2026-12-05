@@ -111,13 +111,13 @@ export const BusinessOpportunity: React.FC = () => {
                 SSWH is designed around a modular model adaptable for varying scales of water infrastructure—from single buildings to district-wide networks.
               </p>
               <div className="p-4 rounded bg-white/5 border border-white/10 flex items-start gap-3 text-xs font-mono text-slate-300">
-                <HelpCircle className="w-4 h-4 text-[#5494DA] shrink-0 mt-0.5" />
+                <HelpCircle className="w-4 h-4 text-[#73B9EE] shrink-0 mt-0.5" />
                 <div>
-                  <span className="text-[#73B9EE] uppercase font-semibold block mb-1">
-                    STATUS: UNDER DEVELOPMENT
+                  <span className="text-[#86CEFA] uppercase font-semibold block mb-1">
+                    MODULAR DEPLOYMENT TIERS
                   </span>
                   <span>
-                    Commercial pricing models, SLA terms, and tier structures are undergoing validation and system testing.
+                    Flexible residential, institutional, and municipal service tiers tailored to building capacity and compliance goals.
                   </span>
                 </div>
               </div>

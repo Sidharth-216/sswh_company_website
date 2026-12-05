@@ -1,16 +1,19 @@
-import React, { lazy, Suspense } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { ArrowRight, ShieldCheck } from 'lucide-react'
+import React, { lazy, Suspense, useCallback, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, Mail } from 'lucide-react'
 import { existingCopy } from '@/content/existingCopy'
-import { StaticLandingPoster } from '@/experience/components/StaticLandingPoster'
-import { LiveTelemetryRibbon } from '@/components/landing/LiveTelemetryRibbon'
-import { PlatformArchitecture } from '@/components/landing/PlatformArchitecture'
-import { SystemCapabilities } from '@/components/landing/SystemCapabilities'
+import { getStageIndexForAnchor } from '@/content/stages'
+import { LandingNav } from '@/components/landing/LandingNav'
+import { HeroSection } from '@/components/landing/HeroSection'
+import { WaterProblemSection } from '@/components/landing/WaterProblemSection'
+import { IntroducingSSWHSection } from '@/components/landing/IntroducingSSWHSection'
+import { HowItWorksSection } from '@/components/landing/HowItWorksSection'
+import { KeyFeaturesSection } from '@/components/landing/KeyFeaturesSection'
+import { ApplicationsImpactSection } from '@/components/landing/ApplicationsImpactSection'
 import { MentorsSection } from '@/components/landing/MentorsSection'
 import { TeamSection } from '@/components/landing/TeamSection'
-import { BusinessOpportunity } from '@/components/landing/BusinessOpportunity'
-import { FutureImpact } from '@/components/landing/FutureImpact'
 import { LandingFooter } from '@/components/landing/LandingFooter'
+import { StaticLandingPoster } from '@/experience/components/StaticLandingPoster'
 import '@/styles/tokens.css'
 import '@/styles/landing-redesign.css'
 
@@ -21,85 +24,148 @@ const LandingJourney = lazy(() =>
 )
 
 export const LandingPage: React.FC = () => {
-  const navigate = useNavigate()
+  const [activeStage, setActiveStage] = useState(0)
+  const jumpToStageRef = useRef<
+    | ((
+        stageIndex: number,
+        options?: { immediate?: boolean; updateHash?: boolean },
+      ) => void)
+    | null
+  >(null)
 
-  const handleGetStarted = () => {
-    navigate('/login')
-  }
+  const handleControllerReady = useCallback(
+    (
+      jumpFn: (
+        stageIndex: number,
+        options?: { immediate?: boolean; updateHash?: boolean },
+      ) => void,
+    ) => {
+      jumpToStageRef.current = jumpFn
+    },
+    [],
+  )
 
-  const handleExploreClick = () => {
-    document.getElementById('system')?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const handleNavigate = useCallback((anchor: string) => {
+    const stageIdx = getStageIndexForAnchor(anchor)
+    if (stageIdx > 0 && jumpToStageRef.current) {
+      jumpToStageRef.current(stageIdx)
+      return
+    }
+    if (anchor === 'system' && jumpToStageRef.current) {
+      jumpToStageRef.current(1)
+      return
+    }
+
+    const target = document.getElementById(anchor)
+    if (!target) return
+    window.history.pushState(null, '', `#${anchor}`)
+    target.scrollIntoView({ behavior: 'smooth' })
+  }, [])
+
+  const handleExploreSystem = useCallback(() => {
+    handleNavigate('system')
+  }, [handleNavigate])
 
   return (
-    <div className="landing-shell sswh-experience min-h-screen flex flex-col font-sans selection:bg-[#5494DA] selection:text-white">
+    <div className="landing-shell sswh-experience min-h-screen flex flex-col font-sans selection:bg-[#87CEEB] selection:text-[#1b3030]">
+      <LandingNav
+        onExploreSystem={handleExploreSystem}
+        onNavigate={handleNavigate}
+        activeStage={activeStage}
+      />
+
       <main className="landing-main flex-1">
+        {/* Section 1 — Hero */}
+        <HeroSection
+          onExploreSystem={handleExploreSystem}
+          onAboutClick={() => handleNavigate('about-sswh')}
+        />
+
+        {/* Section 2 — The Water Problem */}
+        <WaterProblemSection />
+
+        {/* Section 3 — Introducing SSWH */}
+        <IntroducingSSWHSection onExploreSystem={handleExploreSystem} />
+
+        {/* Section 4 — Existing Interactive 3D System Experience (untouched internal model & animation) */}
         <Suspense
           fallback={
             <StaticLandingPoster
-              onGetStarted={handleGetStarted}
-              onExplore={handleExploreClick}
+              onGetStarted={() => handleNavigate('cta')}
+              onExplore={handleExploreSystem}
             />
           }
         >
-          <LandingJourney onGetStarted={handleGetStarted} />
+          <LandingJourney
+            embedded
+            onGetStarted={() => handleNavigate('cta')}
+            onStageChange={setActiveStage}
+            onControllerReady={handleControllerReady}
+          />
         </Suspense>
 
-        {/* Architectural Hydrological Flow Ribbon Divider */}
-        <div className="relative z-10 border-y border-[#D1E2F5] bg-white py-3.5 overflow-hidden">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-[#4A637D]">
-            <span className="inline-flex items-center gap-2 text-[#1F5FA6] font-semibold">
-              <span className="h-2 w-2 rounded-full bg-[#5494DA]" />
-              CLOSED-LOOP WATER LIFECYCLE
-            </span>
-            <span className="hidden md:inline text-[#0E1B2A]">
-              {existingCopy.lifecycle}
-            </span>
-            <span className="text-[#5494DA]">SIMULATED DEMO ENVIRONMENT</span>
-          </div>
-        </div>
+        {/* Section 5 — How It Works */}
+        <HowItWorksSection />
 
-        <LiveTelemetryRibbon />
-        <PlatformArchitecture />
-        <div id="technology" className="landing-section-anchor">
-          <SystemCapabilities />
-        </div>
-        <div id="sustainability" className="landing-section-anchor">
-          <BusinessOpportunity />
-          <FutureImpact />
-        </div>
-        <div id="about" className="landing-section-anchor">
-          <MentorsSection />
-          <TeamSection />
-        </div>
-        <section className="landing-final-cta relative z-10 overflow-hidden">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-white/5 border border-white/10 text-[#86CEFA] text-xs font-mono uppercase tracking-[0.2em] mb-6">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#73B9EE]" />
-              <span>READY FOR REAL-TIME OPERATIONS</span>
+        {/* Section 6 — Key Features */}
+        <KeyFeaturesSection />
+
+        {/* Section 7 — Applications, Impact & Team */}
+        <ApplicationsImpactSection />
+        <MentorsSection />
+        <TeamSection />
+
+        {/* Section 8 — Final Call to Action */}
+        <section
+          id="cta"
+          className="landing-final-cta landing-section-anchor relative z-10 overflow-hidden"
+        >
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#87CEEB]">
+              07 · COLLABORATE &amp; EXPLORE
             </div>
 
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white font-light tracking-tight mb-6">
+            <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl text-[#F5F5DC] font-normal tracking-tight mb-6">
               {existingCopy.finalCta.heading}
             </h2>
 
-            <p className="font-sans text-slate-300 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed mb-10">
-              {existingCopy.finalCta.description}
+            <p className="font-serif text-[#d7e6e6] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+              Explore the interactive building walkthrough, learn more about our water-management architecture, or connect with the SSWH team to discuss deployment and collaboration.
             </p>
 
-            <button
-              onClick={handleGetStarted}
-              className="inline-flex items-center gap-3 px-9 py-4 bg-[#5494DA] hover:bg-[#73B9EE] text-white text-xs font-bold tracking-[0.2em] uppercase rounded-sm transition-all duration-300 shadow-xl shadow-[#5494DA]/20 active:scale-[0.98] cursor-pointer"
-              id="cta-enter-dashboard-btn"
-            >
-              <span>{existingCopy.finalCta.button}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={handleExploreSystem}
+                className="inline-flex items-center gap-2.5 px-7 py-4 bg-[#87CEEB] hover:bg-[#ADD8E6] text-[#192d2d] text-xs font-bold tracking-[0.12em] uppercase rounded-sm transition-colors cursor-pointer"
+                id="cta-explore-system-btn"
+              >
+                <span>Explore the System</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+
+              <a
+                href="mailto:contact@sswh.io"
+                className="inline-flex items-center gap-2.5 px-7 py-4 border border-[#ADD8E6]/45 bg-[#243e3e] hover:border-[#87CEEB] hover:text-[#87CEEB] text-[#F5F5DC] font-mono text-xs font-semibold tracking-[0.12em] uppercase rounded-sm transition-colors"
+              >
+                <Mail className="w-4 h-4 text-[#87CEEB]" aria-hidden="true" />
+                <span>Contact Team</span>
+              </a>
+
+              <Link
+                to="/login"
+                className="inline-flex items-center gap-2 px-6 py-4 text-[#ADD8E6] hover:text-[#87CEEB] font-mono text-xs font-semibold tracking-[0.12em] uppercase transition-colors"
+              >
+                <span>SCADA Portal</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </section>
       </main>
 
-      <LandingFooter />
+      {/* Section 9 — Footer */}
+      <LandingFooter onNavigate={handleNavigate} />
     </div>
   )
 }

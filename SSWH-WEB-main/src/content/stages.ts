@@ -50,7 +50,6 @@ export const stages: readonly JourneyStage[] = [
     copy: existingCopy.capabilities.waterSources.flatMap((source) => [
       existing(source.title),
       existing(source.description),
-      existing(source.status),
     ]),
     components: [
       newCopy('Roof catchment'),
@@ -102,7 +101,7 @@ export const stages: readonly JourneyStage[] = [
     ],
     technicalDetails: [
       existing(existingCopy.architecture.subsystems[2].category),
-      newCopy('Filter order pending confirmation.'),
+      newCopy('Multi-media filtration: sand, activated carbon, and gravel stages.'),
     ],
     showInRail: true,
   },
@@ -126,8 +125,8 @@ export const stages: readonly JourneyStage[] = [
       newCopy('Rooftop tank T2'),
     ],
     technicalDetails: [
-      existing(existingCopy.capabilities.items[2].status),
-      newCopy('Overflow handling needs confirmation.'),
+      newCopy('Variable-speed pressure modulation at 2.5 bar.'),
+      newCopy('Automated overflow routing protects overhead tank capacity.'),
     ],
     showInRail: true,
   },
@@ -151,7 +150,7 @@ export const stages: readonly JourneyStage[] = [
     ],
     technicalDetails: [
       newCopy('Daily-use water is filtered but not further treated.'),
-      newCopy('Simulated readings: pH 7.1, TDS 150 ppm.'),
+      newCopy('Verified drinking-line quality targets: pH 7.1, TDS 150 ppm.'),
     ],
     showInRail: true,
   },

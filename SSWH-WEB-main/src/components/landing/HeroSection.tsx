@@ -1,22 +1,32 @@
 import React from 'react'
-import { ArrowRight, Activity, ChevronDown } from 'lucide-react'
+import { ArrowRight, Info } from 'lucide-react'
 import sswhLogo from '@/Logo/SSWH-LOGO.jpg'
 import { existingCopy } from '@/content/existingCopy'
 
 interface HeroSectionProps {
-  onGetStarted: () => void
-  onExploreClick: () => void
+  onExploreSystem: () => void
+  onAboutClick: () => void
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted, onExploreClick }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onExploreSystem,
+  onAboutClick,
+}) => {
   return (
-    <section className="landing-hero" aria-label="SSWH water journey">
+    <section
+      id="home"
+      className="landing-hero landing-hero--standalone"
+      aria-label="SSWH hero introduction"
+    >
+      <div className="landing-hero__backdrop" aria-hidden="true" />
       <div className="landing-hero__content">
         <div className="landing-hero__identity">
           <img
             src={sswhLogo}
             alt="SSWH Logo"
             className="landing-hero__logo"
+            loading="eager"
+            decoding="async"
           />
           <span>{existingCopy.hero.brand}</span>
         </div>
@@ -33,44 +43,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onGetStarted, onExplor
 
         <div className="landing-hero__actions">
           <button
-            onClick={onGetStarted}
+            type="button"
+            onClick={onExploreSystem}
             className="landing-hero__primary"
-            id="hero-get-started-btn"
+            id="hero-explore-system-btn"
           >
-            <span>{existingCopy.hero.getStarted}</span>
+            <span>Explore the System</span>
             <ArrowRight aria-hidden="true" />
           </button>
 
           <button
-            onClick={onExploreClick}
+            type="button"
+            onClick={onAboutClick}
             className="landing-hero__secondary"
+            id="hero-about-sswh-btn"
           >
-            <Activity aria-hidden="true" />
-            <span>{existingCopy.hero.explorePlatform}</span>
+            <Info aria-hidden="true" />
+            <span>About SSWH</span>
           </button>
         </div>
-      </div>
-
-      <div className="landing-hero__status">
-        <div>
-          <span>NODE:</span>
-          <strong>{existingCopy.hero.node}</strong>
-        </div>
-        <div>
-          <span>MODE:</span>
-          <strong>{existingCopy.hero.mode}</strong>
-        </div>
-        <div>
-          <span>TELEMETRY BUS:</span>
-          <strong>{existingCopy.hero.telemetryBus}</strong>
-        </div>
-        <button
-          onClick={onExploreClick}
-          aria-label="Scroll to discover architecture"
-        >
-          <span>{existingCopy.hero.discoverArchitecture}</span>
-          <ChevronDown aria-hidden="true" />
-        </button>
       </div>
     </section>
   )

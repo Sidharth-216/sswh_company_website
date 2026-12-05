@@ -1,14 +1,47 @@
+:root {
+  /* Official SSWH Brand Palette */
+  --sswh-dark-teal: #2F4F4F;
+  --sswh-slate-gray: #778899;
+  --sswh-beige: #F5F5DC;
+  --sswh-light-blue: #ADD8E6;
+  --sswh-sky-blue: #87CEEB;
+
+  /* Semantic Surface & Text Tokens */
+  --sswh-bg-primary: #2F4F4F;
+  --sswh-bg-secondary: #243e3e;
+  --sswh-bg-deep: #1b3030;
+  --sswh-bg-light: #F5F5DC;
+  --sswh-bg-card-dark: #254040;
+  --sswh-bg-card-light: #fafae8;
+  --sswh-bg-card-water: #ADD8E6;
+
+  --sswh-text-on-dark: #F5F5DC;
+  --sswh-text-muted-dark: #d7e6e6;
+  --sswh-text-on-light: #2F4F4F;
+  --sswh-text-muted-light: #435d5d;
+
+  --sswh-border-dark: rgb(173 216 230 / 28%);
+  --sswh-border-light: rgb(119 136 153 / 38%);
+
+  --sswh-accent: #87CEEB;
+  --sswh-accent-soft: #ADD8E6;
+
+  /* Brand Typography */
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-tech: 'Orbitron', sans-serif;
+}
+
 .sswh-experience {
-  --sswh-primary: #5494da;
-  --sswh-secondary: #73b9ee;
-  --sswh-light: #86cefa;
-  --sswh-deep-blue: #1f5fa6;
+  --sswh-primary: var(--sswh-dark-teal);
+  --sswh-secondary: var(--sswh-light-blue);
+  --sswh-light: var(--sswh-sky-blue);
+  --sswh-deep-blue: #2F4F4F;
   --sswh-wastewater: #9a6a3a;
   --sswh-reuse: #3e9b5f;
-  --sswh-text: #0e1b2a;
-  --sswh-muted: #4a637d;
-  --sswh-border: #d1e2f5;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --sswh-text: var(--sswh-beige);
+  --sswh-muted: var(--sswh-light-blue);
+  --sswh-border: var(--sswh-border-dark);
+  --font-serif: var(--font-editorial);
+  --font-sans: var(--font-editorial);
+  --font-mono: var(--font-tech);
 }

@@ -36,30 +36,31 @@ export const TeamSection: React.FC = () => {
               <div>
                 {/* Card Header Tag */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#86CEFA] font-medium bg-[#5494DA]/20 px-2.5 py-1 rounded border border-[#5494DA]/40">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#87CEEB] font-semibold bg-[#2F4F4F] px-2.5 py-1 rounded border border-[#ADD8E6]/35">
                     {member.badge}
                   </span>
 
                 </div>
 
                 {/* Member Photo Frame */}
-                <div className="relative w-full aspect-[4/4.8] rounded-sm overflow-hidden mb-5 bg-slate-900 border border-white/10 group-hover:border-[#5494DA]/30 transition-colors">
+                <div className="relative w-full aspect-[4/4.6] rounded-sm overflow-hidden mb-5 bg-[#1b3030] border border-[#ADD8E6]/20 group-hover:border-[#87CEEB]/60 transition-colors">
                   <img
                     src={member.image}
                     alt={`${member.name} - ${member.role}`}
-                    className="w-full h-full object-cover object-top filter grayscale contrast-[1.05] group-hover:grayscale-0 transition-all duration-1000"
-                    loading="lazy"
+                    className="w-full h-full object-cover object-top contrast-[1.04] transition-transform duration-700 group-hover:scale-[1.03]"
+                    loading="eager"
+                    decoding="async"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-70" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1b3030]/75 via-transparent to-transparent" />
                 </div>
 
                 {/* Member Meta */}
-                <h3 className="font-serif text-2xl text-white font-normal tracking-tight mb-1">
+                <h3 className="font-serif text-2xl text-[#F5F5DC] font-normal tracking-tight mb-1">
                   {member.name}
                 </h3>
 
                 {/* Role Display */}
-                <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#73B9EE] font-semibold mb-3">
+                <div className="text-xs font-mono uppercase tracking-[0.12em] text-[#87CEEB] font-semibold mb-3">
                   {member.role}
                 </div>
 

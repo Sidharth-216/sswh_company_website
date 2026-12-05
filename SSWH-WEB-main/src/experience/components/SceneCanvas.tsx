@@ -96,8 +96,8 @@ export function SceneCanvas({
           outputColorSpace: SRGBColorSpace,
         }}
       >
-        <color attach="background" args={['#081523']} />
-        <fog attach="fog" args={['#081523', 34, 82]} />
+        <color attach="background" args={['#1a2f2f']} />
+        <fog attach="fog" args={['#1a2f2f', 34, 82]} />
         <CameraRig reducedMotion={reducedMotion} />
         <SceneWorld
           activeStage={activeStage}

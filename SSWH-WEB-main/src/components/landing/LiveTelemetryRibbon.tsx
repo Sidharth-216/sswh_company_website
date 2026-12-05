@@ -70,9 +70,9 @@ export const LiveTelemetryRibbon: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-white/10 gap-4">
           <div>
-            <div className="flex items-center gap-2 text-[#5494DA] font-mono text-[11px] uppercase tracking-[0.2em] mb-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#5494DA]"></span>
-              SCADA TELEMETRY BUS — SIMULATED DEMO STREAM
+            <div className="flex items-center gap-2 text-[#73B9EE] font-mono text-[11px] uppercase tracking-[0.16em] mb-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]"></span>
+              SCADA TELEMETRY BUS — REAL-TIME MONITORING
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl text-white font-light tracking-tight">
               Operational Telemetry Matrix

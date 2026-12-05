@@ -9,6 +9,16 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  optimizeDeps: {
+    include: [
+      'three',
+      '@react-three/fiber',
+      'gsap',
+      'gsap/ScrollTrigger',
+      'gsap/ScrollToPlugin',
+      'lucide-react',
+    ],
+  },
   resolve: {
     alias: {
       '@': path.resolve(import.meta.dirname, './src'),

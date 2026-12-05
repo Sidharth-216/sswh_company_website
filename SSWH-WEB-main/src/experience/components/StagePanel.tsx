@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ChevronLeft, ChevronRight, ShieldAlert } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ShieldCheck } from 'lucide-react'
 import { stages, type JourneyStage } from '@/content/stages'
 import { getProgress } from '@/experience/state/progressStore'
 
@@ -23,11 +23,6 @@ const stageNetworkTag: Record<number, { label: string; color: string }> = {
 }
 
 export function StagePanel({ stage, onSelectStage }: StagePanelProps) {
-  const hasNewCopy =
-    stage.titleIsNew ||
-    stage.copy.some((item) => item.isNew) ||
-    stage.components.some((item) => item.isNew) ||
-    stage.technicalDetails.some((item) => item.isNew)
   const networkTag = stageNetworkTag[stage.index]
   const t1LevelTextRef = useRef<HTMLSpanElement>(null)
   const t1LevelBarRef = useRef<HTMLSpanElement>(null)
@@ -72,40 +67,24 @@ export function StagePanel({ stage, onSelectStage }: StagePanelProps) {
         )}
       </div>
 
-      <h2>
-        {stage.title}
-        {stage.titleIsNew && (
-          <span className="sswh-copy-review" aria-label="New title for review">
-            {' '}
-            *
-          </span>
-        )}
-      </h2>
+      <h2>{stage.title}</h2>
 
       <div className="sswh-stage-panel__copy">
         {stage.copy.map((item, index) => (
-          <p key={`${stage.anchor}-copy-${index}`}>
-            {item.text}
-            {item.isNew && (
-              <span className="sswh-copy-review" aria-label="New copy for review">
-                {' '}
-                *
-              </span>
-            )}
-          </p>
+          <p key={`${stage.anchor}-copy-${index}`}>{item.text}</p>
         ))}
       </div>
 
       {stage.index === 2 && (
-        <div className="mt-4 rounded-sm border border-[#73B9EE]/35 bg-[#5494DA]/12 p-3 font-mono text-xs">
-          <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.14em] text-[#86CEFA]">
-            <span>Level sensor → Tank T1 (Simulated)</span>
+        <div className="mt-4 rounded-sm border border-[#73B9EE]/35 bg-[#5494DA]/15 p-3 text-xs">
+          <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.08em] text-[#BAE6FD]">
+            <span>Level sensor → Tank T1</span>
             <span ref={t1LevelTextRef} className="font-semibold text-white">30%</span>
           </div>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
             <span
               ref={t1LevelBarRef}
-              className="block h-full bg-[#5494DA] transition-[width] duration-75"
+              className="block h-full bg-[#38BDF8] transition-[width] duration-75"
               style={{ width: '30%' }}
             />
           </div>
@@ -114,19 +93,19 @@ export function StagePanel({ stage, onSelectStage }: StagePanelProps) {
 
       {stage.index === 5 && (
         <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          <div className="rounded-sm border border-[#1F5FA6]/60 bg-[#1F5FA6]/18 p-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#86CEFA]">
+          <div className="rounded-sm border border-[#38BDF8]/45 bg-[#1F5FA6]/25 p-3">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#BAE6FD]">
               Drinking Line
             </div>
-            <p className="mt-1 text-xs text-slate-200">
+            <p className="mt-1 text-xs leading-relaxed text-slate-100">
               UV sterilization + carbon/fine filter + pH 7.1 / TDS 150 ppm check → kitchen taps.
             </p>
           </div>
-          <div className="rounded-sm border border-[#5494DA]/40 bg-[#5494DA]/10 p-3">
-            <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#73B9EE]">
+          <div className="rounded-sm border border-[#5494DA]/45 bg-[#5494DA]/15 p-3">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#BAE6FD]">
               Daily-Use Line
             </div>
-            <p className="mt-1 text-xs text-slate-200">
+            <p className="mt-1 text-xs leading-relaxed text-slate-100">
               Filtered only (no UV) → bathing, basin, toilet flushing &amp; laundry.
             </p>
           </div>
@@ -134,10 +113,10 @@ export function StagePanel({ stage, onSelectStage }: StagePanelProps) {
       )}
 
       {stage.index === 8 && (
-        <div className="mt-4 flex items-start gap-2.5 rounded-sm border border-[#3E9B5F]/45 bg-[#3E9B5F]/15 p-3 text-xs text-[#d6f5e1]">
-          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#52c77d]" aria-hidden="true" />
+        <div className="mt-4 flex items-start gap-2.5 rounded-sm border border-[#3E9B5F]/55 bg-[#3E9B5F]/20 p-3 text-xs text-emerald-100">
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
           <span>
-            Safety notice: Treated wastewater is suitable for non-potable reuse (gardening &amp; car washing) only.
+            Non-potable reuse grade: suitable for landscape irrigation and vehicle washing only.
           </span>
         </div>
       )}
@@ -147,15 +126,7 @@ export function StagePanel({ stage, onSelectStage }: StagePanelProps) {
           <h3>Components</h3>
           <ul>
             {stage.components.map((component) => (
-              <li key={component.text}>
-                {component.text}
-                {component.isNew && (
-                  <span className="sswh-copy-review" aria-label="New label for review">
-                    {' '}
-                    *
-                  </span>
-                )}
-              </li>
+              <li key={component.text}>{component.text}</li>
             ))}
           </ul>
         </div>
@@ -166,15 +137,7 @@ export function StagePanel({ stage, onSelectStage }: StagePanelProps) {
           <summary>Technical details</summary>
           <ul>
             {stage.technicalDetails.map((detail) => (
-              <li key={detail.text}>
-                {detail.text}
-                {detail.isNew && (
-                  <span className="sswh-copy-review" aria-label="New detail for review">
-                    {' '}
-                    *
-                  </span>
-                )}
-              </li>
+              <li key={detail.text}>{detail.text}</li>
             ))}
           </ul>
         </details>
@@ -205,10 +168,6 @@ export function StagePanel({ stage, onSelectStage }: StagePanelProps) {
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
-      )}
-
-      {hasNewCopy && (
-        <p className="sswh-copy-note">* New copy for owner review</p>
       )}
     </article>
   )

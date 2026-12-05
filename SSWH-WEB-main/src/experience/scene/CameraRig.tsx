@@ -36,7 +36,19 @@ export function CameraRig({ reducedMotion = false }: { reducedMotion?: boolean }
       pose.position.z = pose.target.z + offsetX * sin + offsetZ * cos
     }
 
-    if (size.width < size.height * 0.8) {
+    const viewportWidth =
+      typeof window !== 'undefined' ? window.innerWidth : size.width
+    const isStackedViewport = viewportWidth < 1024
+
+    if (isStackedViewport) {
+      // On mobile & tablet, the 3D scene occupies its own dedicated upper frame
+      // with phase details below it — pull back slightly and center the model.
+      const distanceScale = viewportWidth < 768 ? 1.38 : 1.18
+      pose.position
+        .sub(pose.target)
+        .multiplyScalar(distanceScale)
+        .add(pose.target)
+    } else if (size.width < size.height * 0.8) {
       pose.position
         .sub(pose.target)
         .multiplyScalar(1.35)
@@ -58,6 +70,7 @@ export function CameraRig({ reducedMotion = false }: { reducedMotion?: boolean }
       pose.lookTarget,
       pose.direction,
       pose.right,
+      isStackedViewport ? 0 : 0.56,
     )
     camera.lookAt(pose.lookTarget)
   })
