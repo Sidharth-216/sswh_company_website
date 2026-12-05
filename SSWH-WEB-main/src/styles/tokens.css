@@ -1,0 +1,14 @@
+.sswh-experience {
+  --sswh-primary: #5494da;
+  --sswh-secondary: #73b9ee;
+  --sswh-light: #86cefa;
+  --sswh-deep-blue: #1f5fa6;
+  --sswh-wastewater: #9a6a3a;
+  --sswh-reuse: #3e9b5f;
+  --sswh-text: #0e1b2a;
+  --sswh-muted: #4a637d;
+  --sswh-border: #d1e2f5;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}

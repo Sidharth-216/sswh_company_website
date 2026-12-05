@@ -1,0 +1,332 @@
+import { expect, test, type Page } from '@playwright/test'
+
+interface ScrollMeasurement {
+  duration: number
+  initialY: number
+  finalY: number
+}
+
+async function observeNextScrollSettle(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const root = document.documentElement
+    const state = {
+      initialY: window.scrollY,
+      lastY: window.scrollY,
+      startedAt: null as number | null,
+      lastMovementAt: 0,
+      finalY: window.scrollY,
+    }
+
+    delete root.dataset.scrollSettle
+    const handleScroll = () => {
+      const now = performance.now()
+      const currentY = window.scrollY
+      if (Math.abs(currentY - state.lastY) > 0.5) {
+        state.startedAt ??= now
+        state.lastMovementAt = now
+        state.finalY = currentY
+      }
+      state.lastY = currentY
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    const finishWhenSettled = () => {
+      if (
+        state.startedAt !== null &&
+        performance.now() - state.lastMovementAt >= 100
+      ) {
+        root.dataset.scrollSettle = JSON.stringify({
+          duration: performance.now() - state.startedAt,
+          initialY: state.initialY,
+          finalY: state.finalY,
+        })
+        window.removeEventListener('scroll', handleScroll)
+        return
+      }
+      requestAnimationFrame(finishWhenSettled)
+    }
+    requestAnimationFrame(finishWhenSettled)
+  })
+}
+
+async function getScrollSettleMeasurement(
+  page: Page,
+): Promise<ScrollMeasurement> {
+  await expect
+    .poll(
+      () =>
+        page.evaluate(() =>
+          document.documentElement.dataset.scrollSettle ?? null,
+        ),
+      { timeout: 5000 },
+    )
+    .not.toBeNull()
+  return page.evaluate(
+    () =>
+      JSON.parse(
+        document.documentElement.dataset.scrollSettle!,
+      ) as ScrollMeasurement,
+  )
+}
+
+test('deep links land on the requested journey panels', async ({ page }) => {
+  test.setTimeout(60_000)
+  for (const [anchor, index] of [
+    ['stage-1', '1'],
+    ['stage-5', '5'],
+    ['iot', '11'],
+  ]) {
+    await page.goto(`/#${anchor}`)
+    await expect(page.getByTestId('journey-viewport')).toHaveAttribute(
+      'data-active-stage',
+      index,
+      { timeout: 15_000 },
+    )
+    await expect(page.getByTestId('scene-canvas')).toHaveAttribute(
+      'data-focus',
+      ['building', 'sources', 'raw-tank', 'filters', 'pumping', 'distribution', 'household', 'wastewater', 'treatment', 'reuse', 'building', 'iot'][Number(index)],
+    )
+    await expect(page.getByTestId('stage-panel')).toHaveAttribute(
+      'data-stage',
+      anchor,
+    )
+    const dashboard = page.getByTestId('iot-sensor-dashboard')
+    if (index === '11') {
+      await expect(dashboard).toBeVisible()
+      await expect(dashboard.getByText('150 ppm')).toBeVisible()
+    } else {
+      await expect(dashboard).toHaveCount(0)
+    }
+  }
+})
+
+test('static fallback keeps the story navigable without WebGL', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+      value: () => null,
+    })
+  })
+  await page.goto('/')
+
+  await expect(page.getByTestId('scene-static-fallback')).toBeVisible()
+  await page.getByRole('button', { name: /explore platform/i }).click()
+  await expect(page.getByTestId('stage-panel')).toHaveAttribute(
+    'data-stage',
+    'stage-1',
+  )
+})
+
+test('opening uses the existing logo, landscape backdrop, and centered actions', async ({
+  page,
+}) => {
+  await page.goto('/#home')
+
+  const hero = page.locator('.landing-hero')
+  await expect(hero).toBeVisible({ timeout: 15_000 })
+  const introBackdrop = page.locator('.sswh-journey__intro-backdrop')
+  const journeyViewport = page.getByTestId('journey-viewport')
+  const getIntroOpacity = () =>
+    introBackdrop.evaluate((element) =>
+      Number.parseFloat(getComputedStyle(element).opacity),
+    )
+  await expect(introBackdrop).toHaveCSS('background-image', /sswh-light-hero/)
+  expect(await getIntroOpacity()).toBeGreaterThan(0.99)
+  await expect(hero.locator('.landing-hero__logo')).toBeVisible()
+
+  const actions = await hero.locator('.landing-hero__actions').boundingBox()
+  expect(actions).not.toBeNull()
+  if (!actions) throw new Error('Hero actions did not render')
+  const viewportWidth = await page.evaluate(() => window.innerWidth)
+  expect(actions.x + actions.width / 2).toBeCloseTo(viewportWidth / 2, 0)
+
+  await page.evaluate(() => window.scrollBy(0, window.innerHeight * 0.4))
+  await expect(journeyViewport).toHaveAttribute('data-active-stage', '1')
+  await expect.poll(getIntroOpacity).toBeLessThan(0.99)
+  const partiallyRevealedOpacity = await getIntroOpacity()
+  expect(partiallyRevealedOpacity).toBeGreaterThan(0)
+
+  await page.evaluate(() => window.scrollBy(0, window.innerHeight * 0.4))
+  await expect(journeyViewport).toHaveAttribute('data-active-stage', '1')
+  expect(await getIntroOpacity()).toBeLessThan(partiallyRevealedOpacity)
+})
+
+test('scrolling during journey loading preserves the first focused stage', async ({
+  page,
+}) => {
+  let releaseJourneyImport: (() => void) | undefined
+  const journeyImportGate = new Promise<void>((resolve) => {
+    releaseJourneyImport = resolve
+  })
+  await page.route('**/src/experience/LandingJourney.tsx**', async (route) => {
+    await journeyImportGate
+    await route.continue()
+  })
+
+  await page.goto('/#home', { waitUntil: 'domcontentloaded' })
+  await expect(page.getByRole('img', { name: 'SSWH company logo' })).toBeVisible()
+  await expect
+    .poll(() => Boolean(releaseJourneyImport))
+    .toBe(true)
+  await page.evaluate(() => window.scrollBy(0, window.innerHeight * 2))
+  const scrolledBeforeJourneyLoaded = await page.evaluate(
+    () => window.scrollY > 0,
+  )
+  expect(scrolledBeforeJourneyLoaded).toBe(true)
+  releaseJourneyImport?.()
+
+  const journeyViewport = page.locator('.sswh-journey__viewport')
+  await expect(journeyViewport).toHaveAttribute(
+    'data-active-stage',
+    '1',
+    { timeout: 15_000 },
+  )
+  await expect(page.locator('.sswh-scene')).toHaveAttribute(
+    'data-focus',
+    'sources',
+  )
+})
+
+test('the first scroll immediately focuses the matching building stage', async ({
+  page,
+}) => {
+  await page.goto('/#home')
+  const viewport = page.getByTestId('journey-viewport')
+  const scene = page.locator('.sswh-scene')
+  await expect(viewport).toHaveAttribute('data-active-stage', '0', {
+    timeout: 15_000,
+  })
+
+  await page.evaluate(() => window.scrollBy(0, window.innerHeight * 0.12))
+
+  await expect(viewport).toHaveAttribute('data-active-stage', '1')
+  await expect(scene).toHaveAttribute('data-focus', 'sources')
+})
+
+test('stage text animates in and respects reduced-motion preference', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/#stage-5')
+  await expect(page.getByTestId('journey-viewport')).toHaveAttribute(
+    'data-active-stage',
+    '5',
+    { timeout: 15_000 },
+  )
+
+  const title = page.getByTestId('stage-panel').locator('h2')
+  await expect(title).toHaveCSS('animation-name', 'sswhStageTextEnter')
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(title).toHaveCSS('animation-name', 'none')
+})
+
+test('sections below the journey reveal on scroll and stay visible with reduced motion', async ({
+  page,
+}) => {
+  const architecture = page.locator('#architecture')
+  await page.goto('/#home')
+  await architecture.scrollIntoViewIfNeeded()
+  await expect(architecture).toHaveAttribute('data-scroll-revealed', 'true')
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  await expect(page.locator('#architecture')).toHaveAttribute(
+    'data-scroll-revealed',
+    'true',
+  )
+  await expect(page.locator('#architecture')).toHaveCSS('opacity', '1')
+})
+
+test('mobile journey panels leave the scene focus visible above them', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/#stage-3')
+
+  const panel = await page.getByTestId('stage-panel').boundingBox()
+  expect(panel).not.toBeNull()
+  if (!panel) throw new Error('Journey stage panel did not render')
+
+  expect(panel.y).toBeGreaterThan(844 * 0.5)
+})
+
+test('the scene starts below the fixed navigation on desktop and mobile', async ({
+  page,
+}) => {
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.goto('/#stage-1')
+
+    const navigation = await page.locator('.sswh-nav__bar').boundingBox()
+    const scene = await page.locator('.sswh-scene').boundingBox()
+    expect(navigation).not.toBeNull()
+    expect(scene).not.toBeNull()
+    if (!navigation || !scene) {
+      throw new Error('Navigation or scene did not render')
+    }
+
+    expect(scene.y).toBeGreaterThanOrEqual(navigation.y + navigation.height - 1)
+  }
+})
+
+test('stage jumps settle within 1.2 seconds and visit every scene in order', async ({
+  page,
+}) => {
+  test.setTimeout(45_000)
+  await page.addInitScript(() => {
+    Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+      value: () => null,
+    })
+  })
+  await page.goto('/#home')
+  await expect(page.getByTestId('journey-viewport')).toHaveAttribute(
+    'data-active-stage',
+    '0',
+    { timeout: 15_000 },
+  )
+  await page.getByRole('button', { name: /explore platform/i }).click()
+  await expect(page.getByTestId('journey-viewport')).toHaveAttribute(
+    'data-active-stage',
+    '1',
+  )
+
+  const stageButtons = page.getByRole('navigation', {
+    name: 'Water journey stages',
+  })
+  for (const [label, expectedStage, shouldMeasure] of [
+    ['Stage 02: Reservoirs & Catchment Manifolds', '2', false],
+    ['Stage 03: Filtration', '3', false],
+    ['Stage 04: Pumping and overhead storage', '4', false],
+    ['Stage 05: Purification and distribution', '5', true],
+    ['Stage 06: Household use', '6', false],
+    ['Stage 07: Wastewater collection', '7', false],
+    ['Stage 08: Secondary treatment', '8', false],
+    ['Stage 09: Reuse', '9', false],
+    ['Stage 11: IoT monitoring', '11', true],
+  ]) {
+    await observeNextScrollSettle(page)
+    await stageButtons.getByRole('button', { name: label }).click()
+    await expect(page.getByTestId('journey-viewport')).toHaveAttribute(
+      'data-active-stage',
+      expectedStage,
+      { timeout: 1200 },
+    )
+    const measurement = await getScrollSettleMeasurement(page)
+    if (shouldMeasure) {
+      expect(
+        measurement.duration,
+        `Scroll did not settle: ${JSON.stringify(measurement)}`,
+      ).toBeLessThan(1200)
+    }
+  }
+
+  await expect(page.getByTestId('journey-viewport')).toHaveAttribute(
+    'data-stage-change-count',
+    '12',
+  )
+})
