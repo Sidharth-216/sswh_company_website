@@ -94,6 +94,10 @@ test('deep links land on the requested journey panels', async ({ page }) => {
     if (index === '11') {
       await expect(dashboard).toBeVisible()
       await expect(dashboard.getByText('150 ppm')).toBeVisible()
+      await expect(dashboard.getByRole('link', { name: /scada portal/i })).toHaveAttribute(
+        'href',
+        'https://sswh-dashboard.vercel.app/',
+      )
     } else {
       await expect(dashboard).toHaveCount(0)
     }
@@ -282,7 +286,7 @@ test('mobile journey panels leave the scene focus visible above them', async ({
   expect(panel.y).toBeGreaterThanOrEqual(scene.y + scene.height - 1)
 })
 
-test('landing page uses Newsreader + Orbitron typography, loads all images cleanly, has no horizontal overflow, and omits demo/dev labels', async ({
+test('landing page uses Newsreader + Plus Jakarta Sans typography, rounded navbar, interactive team carousel, and updated contact email', async ({
   page,
 }) => {
   test.setTimeout(90_000)
@@ -345,7 +349,12 @@ test('landing page uses Newsreader + Orbitron typography, loads all images clean
     .locator('.sswh-nav__links button')
     .first()
     .evaluate((el) => getComputedStyle(el).fontFamily)
-  expect(navFont).toMatch(/Orbitron/i)
+  expect(navFont).toMatch(/Plus Jakarta Sans/i)
+
+  const navRadius = await page
+    .locator('.sswh-nav__bar')
+    .evaluate((el) => Number.parseFloat(getComputedStyle(el).borderTopLeftRadius))
+  expect(navRadius).toBeGreaterThanOrEqual(16)
 
   // Scroll through sections so all sections, images, and cards are in view
   for (const selector of [
@@ -372,9 +381,58 @@ test('landing page uses Newsreader + Orbitron typography, loads all images clean
   )
   expect(brokenImages).toEqual([])
 
+  await expect(page.locator('a[href="mailto:contact@sswh.io"]')).toHaveCount(0)
+  await expect(page.locator('a[href="mailto:sswh.pvt.ltd@gmail.com"]')).toHaveCount(2)
+  await expect(page.locator('#cta').getByRole('link', { name: /scada portal/i })).toHaveAttribute(
+    'href',
+    'https://sswh-dashboard.vercel.app/',
+  )
+
   const visibleText = await page.evaluate(() => document.body.innerText)
   expect(visibleText).not.toMatch(/\b(DEMO|PROTOTYPE|SYSTEM SIMULATION|DEVELOPMENT DEMO|SCROLL TO FOLLOW THE WATER)\b/i)
   expect(consoleErrors).toEqual([])
+})
+
+test('team carousel pauses on hover with cursor drag and mobile drawer redirects to 3D section', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/#home')
+  await expect(page.getByTestId('journey-viewport')).toHaveAttribute('data-active-stage', '0', {
+    timeout: 15_000,
+  })
+
+  const teamCarousel = page.getByTestId('team-carousel')
+  const teamTrack = page.getByTestId('team-marquee-track')
+  await page.evaluate(() => {
+    document
+      .querySelector('[data-testid="team-carousel"]')
+      ?.scrollIntoView({ block: 'center', behavior: 'instant' })
+  })
+  const carouselBox = await teamCarousel.boundingBox()
+  if (!carouselBox) throw new Error('Team carousel did not render')
+  await page.mouse.move(carouselBox.x + carouselBox.width / 2, carouselBox.y + carouselBox.height / 2)
+  await expect(teamCarousel).toHaveAttribute('data-paused', 'true')
+  const transformPaused = await teamTrack.evaluate((el) => el.style.transform)
+  await page.mouse.down()
+  await page.mouse.move(carouselBox.x + carouselBox.width / 2 - 120, carouselBox.y + carouselBox.height / 2, {
+    steps: 5,
+  })
+  await page.mouse.up()
+  const transformDragged = await teamTrack.evaluate((el) => el.style.transform)
+  expect(transformDragged).not.toBe(transformPaused)
+
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('/#home')
+  await expect(page.getByTestId('journey-viewport')).toHaveAttribute('data-active-stage', '0', {
+    timeout: 15_000,
+  })
+  await page.locator('.sswh-nav__mobile-toggle').click()
+  const mobileSheet = page.locator('#sswh-mobile-nav')
+  await expect(mobileSheet).toBeVisible()
+  await expect(mobileSheet.locator('.sswh-nav__stage-list')).toHaveCount(0)
+  await mobileSheet.getByRole('button', { name: /explore the 3d system/i }).click()
+  await expect(page.getByTestId('journey-viewport')).toHaveAttribute('data-active-stage', '1')
 })
 
 test('the scene starts below the fixed navigation on desktop and mobile', async ({

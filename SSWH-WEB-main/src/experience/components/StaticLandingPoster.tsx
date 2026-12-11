@@ -27,7 +27,7 @@ export function StaticLandingPoster({
           <img
             src={sswhLogo}
             alt="SSWH company logo"
-            className="h-20 w-20 rounded-full bg-white object-cover shadow-[0_0_3rem_rgba(129,209,220,0.2)]"
+            className="h-20 w-20 object-contain drop-shadow-[0_0_2rem_rgba(129,209,220,0.28)]"
           />
           <span className="font-mono text-xs tracking-[0.2em] text-[#86CEFA]">
             {existingCopy.hero.brand}

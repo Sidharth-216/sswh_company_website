@@ -1,5 +1,4 @@
 import React, { lazy, Suspense, useCallback, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { ArrowRight, Mail } from 'lucide-react'
 import { existingCopy } from '@/content/existingCopy'
 import { getStageIndexForAnchor } from '@/content/stages'
@@ -59,7 +58,10 @@ export const LandingPage: React.FC = () => {
     const target = document.getElementById(anchor)
     if (!target) return
     window.history.pushState(null, '', `#${anchor}`)
-    target.scrollIntoView({ behavior: 'smooth' })
+    const distance = Math.abs(target.getBoundingClientRect().top)
+    target.scrollIntoView({
+      behavior: distance > window.innerHeight * 2.5 ? 'auto' : 'smooth',
+    })
   }, [])
 
   const handleExploreSystem = useCallback(() => {
@@ -145,20 +147,20 @@ export const LandingPage: React.FC = () => {
               </button>
 
               <a
-                href="mailto:contact@sswh.io"
+                href="mailto:sswh.pvt.ltd@gmail.com"
                 className="inline-flex items-center gap-2.5 px-7 py-4 border border-[#ADD8E6]/45 bg-[#243e3e] hover:border-[#87CEEB] hover:text-[#87CEEB] text-[#F5F5DC] font-mono text-xs font-semibold tracking-[0.12em] uppercase rounded-sm transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#87CEEB]" aria-hidden="true" />
                 <span>Contact Team</span>
               </a>
 
-              <Link
-                to="/login"
+              <a
+                href="https://sswh-dashboard.vercel.app/"
                 className="inline-flex items-center gap-2 px-6 py-4 text-[#ADD8E6] hover:text-[#87CEEB] font-mono text-xs font-semibold tracking-[0.12em] uppercase transition-colors"
               >
                 <span>SCADA Portal</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
+              </a>
             </div>
           </div>
         </section>

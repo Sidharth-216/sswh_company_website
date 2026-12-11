@@ -28,7 +28,7 @@
 
   /* Brand Typography */
   --font-editorial: 'Newsreader', Georgia, serif;
-  --font-tech: 'Orbitron', sans-serif;
+  --font-tech: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .sswh-experience {

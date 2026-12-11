@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import { siteNavigation, stageNavigation } from '@/content/site'
+import { siteNavigation } from '@/content/site'
 import { stages } from '@/content/stages'
 import sswhLogo from '@/Logo/SSWH-LOGO.jpg'
 
@@ -127,27 +127,7 @@ export function LandingNav({
               </button>
             ))}
           </nav>
-          <div className="sswh-nav__stage-list">
-            <h2>3D System Stages</h2>
-            {stageNavigation.map((stage) => (
-              <button
-                key={stage.anchor}
-                type="button"
-                onClick={() => navigate(stage.anchor)}
-              >
-                <span>{stage.number}</span>
-                {stage.title}
-              </button>
-            ))}
-          </div>
           <div className="sswh-nav__mobile-actions">
-            <a
-              href="https://sswh-dashboard.vercel.app/"
-              className="sswh-nav__login"
-              onClick={() => setMobileOpen(false)}
-            >
-              Login
-            </a>
             <button
               type="button"
               className="sswh-nav__get-started"
@@ -156,7 +136,7 @@ export function LandingNav({
                 onExploreSystem()
               }}
             >
-              Explore the System
+              Explore the 3D System
             </button>
           </div>
         </div>

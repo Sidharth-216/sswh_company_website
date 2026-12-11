@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 
 const readings = [
@@ -67,10 +66,10 @@ export function IoTSensorDashboard() {
       </div>
       <div className="sswh-iot-dashboard__footer-row">
         <p className="sswh-iot-dashboard__footer">8 active sensor nodes · Building Alpha-1</p>
-        <Link to="/login" className="sswh-iot-dashboard__cta">
+        <a href="https://sswh-dashboard.vercel.app/" className="sswh-iot-dashboard__cta">
           <span>SCADA Portal</span>
           <ArrowRight className="h-3 w-3" />
-        </Link>
+        </a>
       </div>
     </aside>
   )

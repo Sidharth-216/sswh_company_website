@@ -40,7 +40,7 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ onNavigate }) => {
               <img
                 src={sswhLogo}
                 alt="SSWH Logo"
-                className="h-8 w-8 rounded object-contain bg-[#F5F5DC] p-0.5"
+                className="h-9 w-9 object-contain"
               />
               <span className="font-mono text-lg text-[#F5F5DC] font-bold tracking-[0.14em]">
                 SSWH
@@ -120,10 +120,10 @@ export const LandingFooter: React.FC<LandingFooterProps> = ({ onNavigate }) => {
             </p>
             <div className="space-y-1.5 text-[11px] font-mono">
               <a
-                href="mailto:contact@sswh.io"
+                href="mailto:sswh.pvt.ltd@gmail.com"
                 className="inline-flex items-center gap-1.5 text-[#87CEEB] hover:text-[#ADD8E6] transition-colors"
               >
-                <span>contact@sswh.io</span>
+                <span>sswh.pvt.ltd@gmail.com</span>
                 <ArrowUpRight className="w-3 h-3" />
               </a>
               <div className="text-[#ADD8E6]">Building Alpha-1 SCADA Facility</div>

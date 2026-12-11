@@ -1,5 +1,5 @@
 .landing-shell {
-  --sswh-nav-height: 4rem;
+  --sswh-nav-height: 4.85rem;
   --landing-teal: var(--sswh-dark-teal, #2F4F4F);
   --landing-teal-deep: #1d3232;
   --landing-teal-card: #243e3e;
@@ -253,14 +253,13 @@
 }
 
 .landing-hero__logo {
-  width: clamp(4.2rem, 7.2vw, 6rem);
-  height: clamp(4.2rem, 7.2vw, 6rem);
+  width: clamp(4.5rem, 7.8vw, 6.4rem);
+  height: clamp(4.5rem, 7.8vw, 6.4rem);
   flex: 0 0 auto;
   border-radius: 50%;
-  border: 2px solid rgb(173 216 230 / 65%);
-  background: var(--landing-beige);
-  object-fit: cover;
-  box-shadow: 0 0 3rem rgb(135 206 235 / 32%);
+  background: transparent;
+  object-fit: contain;
+  filter: drop-shadow(0 0.5rem 2rem rgb(135 206 235 / 32%));
 }
 
 .landing-hero__title {
